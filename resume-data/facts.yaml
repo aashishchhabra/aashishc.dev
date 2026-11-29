@@ -1,4 +1,4 @@
-# Single source of truth for all 3 résumé variants (India / Australia / UK & Europe).
+# Single source of truth for all 3 résumé variants (India / Australia / UK).
 #
 # This is the only place résumé facts get entered or corrected. Written against
 # the confidence-graded evidence register in the private career-history document
@@ -58,7 +58,7 @@ au_voice_sms_available: true
 # One-line status shown directly under the contact line, per country.
 status_line:
   australia: "Work rights: Australian Permanent Resident (subclass 190). Full work rights, no employer sponsorship required."   # R45
-  uk_europe: "Right to work: requires Skilled Worker visa sponsorship (UK) or equivalent work authorisation (EU)."              # owner-stated
+  uk_europe: "Right to work: requires UK Skilled Worker visa sponsorship."   # owner-stated
 
 summary:
   # India: short, keyword-led (role | years | stack | top achievement).

@@ -14,7 +14,7 @@ the conventions researched for that market:
     India        3 pages  short summary, dense key-skills block, tools per role
     Australia    3 pages  work rights up front, key achievements, full role
                           detail, referees line
-    UK & Europe  3 pages  titled as a CV, personal profile, tight bullets,
+    UK           3 pages  titled as a CV, personal profile, tight bullets,
                           sponsorship stated
 
 All output is single-column, table-free, real text with contact details in the
@@ -62,8 +62,8 @@ COUNTRIES = {
         "font_scale": 1.08,
     },
     "uk_europe": {
-        "label": "UK & Europe",
-        "basename": "Aashish-Chhabra-CV-UK-Europe",
+        "label": "UK",
+        "basename": "Aashish-Chhabra-CV-UK",
         "phones": ["phone_india"],
         "max_tier": 2,
         "expected_pages": 3,

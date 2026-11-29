@@ -41,7 +41,7 @@ If the domain ever moves to a new registrar/DNS provider, or Pages needs to be r
 - Light/dark theme toggle (persisted, defaults to system preference)
 - Command palette (`⌘K` / `Ctrl+K`) — jump to any section or run an action from the keyboard
 - One-click copy on email/phone with toast confirmation
-- Downloadable PDF résumé — 3 country-localized variants (India / Australia / UK & Europe), generated from one structured facts file
+- Downloadable PDF résumé — 3 country-localized variants (India / Australia / UK), generated from one structured facts file
 - Anonymous, cookie-free visit counting via GoatCounter (`aashishc.goatcounter.com`); elements with a `data-track` attribute are counted as click events (`resume-pdf-*`, `resume-docx-*`, `contact-*`, `copy-*`)
 - Open Graph / Twitter meta tags with a generated social preview image
 - Placeholder cards in the footer for future `blog.aashishc.dev` / video subdomains
@@ -54,7 +54,7 @@ If the domain ever moves to a new registrar/DNS provider, or Pages needs to be r
 - `shared-tokens.css` — theme variables and base resets shared by every page
 - `resume-data/facts.yaml` — single source of truth for résumé content, tagged against the private career-history evidence register
 - `resume-data/generate_resume.py` — generator (reportlab + python-docx); run `python3 resume-data/generate_resume.py` after editing `facts.yaml` to regenerate every PDF and Word file
-- `Aashish-Chhabra-Resume-India`, `Aashish-Chhabra-Resume-Australia`, `Aashish-Chhabra-CV-UK-Europe` (each as `.pdf` and `.docx`) — the generated résumés: India 3 pages, Australia 3 pages, UK & Europe a 3-page CV
+- `Aashish-Chhabra-Resume-India`, `Aashish-Chhabra-Resume-Australia`, `Aashish-Chhabra-CV-UK` (each as `.pdf` and `.docx`) — the generated résumés: India 3 pages, Australia 3 pages, UK a 3-page CV
 - `og-image.png` — social share preview image (1200×630)
 - `CNAME` — custom domain for GitHub Pages
 - `README.md` — this file
