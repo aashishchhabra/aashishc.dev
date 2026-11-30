@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Aashish Chhabra — Senior Lead Engineer, Data &amp; Platform</title>
+<title>Aashish Chhabra — Platform Engineering &amp; Architecture Leader</title>
 <meta name="description" content="Aashish Chhabra — platform engineering and architecture leader with 12+ years of experience, from application development to owning platform products for Airtel B2B Cloud.">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -15,15 +15,15 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://aashishc.dev/">
 <meta property="og:site_name" content="aashishc.dev">
-<meta property="og:title" content="Aashish Chhabra — Senior Lead Engineer, Data &amp; Platform">
+<meta property="og:title" content="Aashish Chhabra — Platform Engineering &amp; Architecture Leader">
 <meta property="og:description" content="Platform engineering and architecture leader with 12+ years of experience. Owns Kafka-as-a-Service, built a CI/CD framework spanning 170+ repos. Explore an interactive ops console, not a resume.">
 <meta property="og:image" content="https://aashishc.dev/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Aashish Chhabra — Senior Lead Engineer, Data & Platform">
+<meta property="og:image:alt" content="Aashish Chhabra — Platform Engineering & Architecture Leader">
 
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Aashish Chhabra — Senior Lead Engineer, Data &amp; Platform">
+<meta name="twitter:title" content="Aashish Chhabra — Platform Engineering &amp; Architecture Leader">
 <meta name="twitter:description" content="Platform engineering and architecture leader with 12+ years of experience. Explore an interactive ops console, not a resume.">
 <meta name="twitter:image" content="https://aashishc.dev/og-image.png">
 
@@ -176,12 +176,12 @@
   .hero__content a, .hero__content button{ pointer-events:auto; }
 
   .hero__name{
-    font-size:38px; font-weight:700; letter-spacing:-1px; margin:0 0 14px;
+    font-size:36px; font-weight:700; letter-spacing:0; margin:0 0 14px;
     opacity:0; transform:translateY(24px);
     animation:heroIn .6s ease forwards;
   }
-  @media (min-width:768px){ .hero__name{ font-size:56px; letter-spacing:-1.5px; } }
-  @media (min-width:1024px){ .hero__name{ font-size:64px; letter-spacing:-2px; } }
+  @media (min-width:768px){ .hero__name{ font-size:56px; } }
+  @media (min-width:1024px){ .hero__name{ font-size:64px; } }
 
   .hero__subtitle{
     font-size:16px; color:var(--muted); font-weight:400; margin:0 0 28px;
@@ -264,6 +264,11 @@
   @media (min-width:1024px){ .about__grid{ grid-template-columns:1.5fr 1fr; align-items:center; } }
   .about__bio p{ margin-bottom:20px; color:var(--text); }
   .about__bio p:last-child{ margin-bottom:0; color:var(--muted); }
+  .about__bio p.about__availability{
+    margin-top:8px; padding:14px 18px; color:var(--text); font-size:15px; line-height:1.7;
+    background:var(--surface); border:1px solid var(--border); border-left:3px solid var(--cyan); border-radius:6px;
+  }
+  .about__availability strong{ font-weight:600; }
   .about__radar{ display:flex; justify-content:center; }
 
   /* ---------- HOW I OPERATE (HATS) ---------- */
@@ -464,7 +469,7 @@
   .contact{ text-align:center; }
   .contact__title{ font-size:28px; font-weight:600; margin-bottom:12px; }
   @media (min-width:768px){ .contact__title{ font-size:42px; } }
-  .contact__sub{ color:var(--muted); margin-bottom:44px; }
+  .contact__sub{ color:var(--text); margin-bottom:44px; }
   .contact__links{ display:flex; flex-direction:column; align-items:center; gap:16px; margin-bottom:20px; }
   @media (min-width:700px){ .contact__links{ flex-direction:row; justify-content:center; flex-wrap:wrap; gap:32px; } }
   .contact__link{ display:flex; align-items:center; gap:8px; font-size:14px; color:var(--text); transition:color .2s ease; }
@@ -567,7 +572,7 @@
   <div class="data-tooltip" id="dataTooltip" role="tooltip"></div>
   <div class="hero__content">
     <h1 class="hero__name">AASHISH CHHABRA</h1>
-    <p class="hero__subtitle">Senior Lead Engineer · Data &amp; Platform</p>
+    <p class="hero__subtitle">Platform Engineering &amp; Architecture Leader</p>
 
     <p class="hero__ribbon mono">12+ Years<span class="sep">·</span>170+ Repos, One Pipeline<span class="sep">·</span>~390 Servers Administered</p>
     <p class="hero__hint" id="heroHint">click an amber node to explore · drag to rotate (desktop)</p>
@@ -593,7 +598,7 @@
         <p>From bare-metal Cloudera clusters that grew to ~390 servers to cloud-native OpenShift platforms, I've spent 12+ years turning complex infrastructure challenges into reliable, observable systems.</p>
         <p>Currently at Airtel (Xtelify), I own Kafka-as-a-Service — a managed Kafka platform built for Airtel B2B Cloud customers — and personally built the central CI/CD framework that connects 170+ repositories to automated build, test, and security-scan pipelines.</p>
         <p>I provide line and functional leadership across Development and DevOps — hiring, performance reviews, technical direction — and contribute to the architecture of CDE, Airtel's internal Data Mesh platform, as it's packaged into a B2B Cloud service alongside other engineers and managers who own other parts.</p>
-        <p>Based in Noida, India · Open to senior engineering and leadership roles in India, Australia and the UK · Australia: Permanent Resident with full work rights · UK: visa sponsorship required</p>
+        <p class="about__availability"><strong>Open to senior engineering and leadership roles</strong> in India, Australia and the UK. Based in Noida, India.<br><strong>Australia:</strong> Permanent Resident with full work rights. <strong>UK:</strong> visa sponsorship required.</p>
       </div>
       <div class="about__radar reveal">
         <div id="radar-svg"></div>
@@ -666,7 +671,7 @@
       </div>
       <div class="ops-tile">
         <span class="ops-tile__label mono">NODES ONLINE</span>
-        <span class="ops-tile__value ops-tile__value--big mono" id="opsNodes">400 / 400</span>
+        <span class="ops-tile__value ops-tile__value--big mono" id="opsNodes">390 / 390</span>
       </div>
       <div class="ops-tile">
         <span class="ops-tile__label mono">CONSOLE UPTIME</span>
@@ -2091,7 +2096,7 @@
       }, 900);
 
       setInterval(function(){
-        var variants = ['400 / 400', '399 / 400', '400 / 400', '400 / 400'];
+        var variants = ['390 / 390', '389 / 390', '390 / 390', '390 / 390'];
         nodesEl.textContent = variants[Math.floor(Math.random() * variants.length)];
       }, 4000);
     }
