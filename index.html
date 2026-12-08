@@ -172,11 +172,13 @@
   }
   .data-tooltip.is-visible{ opacity:1; transform:translateY(0); }
 
+  .hero__content::before{ content:''; position:absolute; inset:-30px -10px; z-index:-1; pointer-events:none;
+    background:radial-gradient(ellipse at center, var(--bg) 0%, color-mix(in srgb, var(--bg) 70%, transparent) 45%, transparent 75%); }
   .hero__content{ position:relative; z-index:2; text-align:center; padding:0 24px; max-width:900px; margin:0 auto; pointer-events:none; }
   .hero__content a, .hero__content button{ pointer-events:auto; }
 
   .hero__name{
-    font-size:36px; font-weight:700; letter-spacing:0; margin:0 0 14px;
+    font-size:36px; font-weight:700; letter-spacing:0; line-height:1.15; margin:0 0 14px;
     opacity:0; transform:translateY(24px);
     animation:heroIn .6s ease forwards;
   }
@@ -196,7 +198,9 @@
     opacity:0; transform:translateY(24px);
     animation:heroIn .6s ease forwards; animation-delay:.35s;
   }
-  .hero__ribbon span.sep{ color:var(--border); margin:0 8px; }
+  .hero__ribbon span.sep{ color:var(--muted); margin:0 8px; }
+  .hero__ribbon .rb{ white-space:nowrap; display:inline-block; }
+  @media (max-width:560px){ .hero__ribbon .rb{ display:block; } .hero__ribbon span.sep{ display:none; } .hero__ribbon{ line-height:1.8; } }
   .hero__hint{
     font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--muted); margin:0 0 36px;
     opacity:0; transform:translateY(24px);
@@ -216,6 +220,7 @@
     border:1px solid var(--border); transition:all .2s ease;
   }
   .btn--primary{ background:var(--cyan); color:#052330; border-color:var(--cyan); }
+  :root[data-theme="light"] .btn--primary, :root[data-theme="light"] .filter-pill.is-active{ color:#fff; }
   .btn--primary:hover{ box-shadow:0 0 20px rgba(0,200,240,0.4); transform:translateY(-2px); }
   .btn--ghost{ background:transparent; color:var(--text); }
   .btn--ghost:hover{ border-color:var(--cyan); color:var(--cyan); }
@@ -247,7 +252,7 @@
   @keyframes bob{ 0%,100%{ transform:translateY(0);} 50%{ transform:translateY(6px);} }
 
   /* ---------- SECTION HEADS ---------- */
-  .section-head{ font-size:28px; font-weight:600; margin-bottom:12px; }
+  .section-head{ font-size:28px; font-weight:600; line-height:1.2; margin-bottom:12px; }
   @media (min-width:768px){ .section-head{ font-size:36px; } }
   .section-kicker{
     font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--cyan); letter-spacing:1px;
@@ -277,7 +282,7 @@
   @media (min-width:1200px){ .hats-grid{ grid-template-columns:repeat(4,1fr); } }
   .hat-card{ background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:26px; }
   .hat-card__title{
-    font-family:'JetBrains Mono',monospace; font-size:13px; letter-spacing:1px; text-transform:uppercase;
+    font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:0.5px; white-space:nowrap; text-transform:uppercase;
     color:var(--cyan); margin-bottom:16px;
   }
   .hat-card ul{ list-style:none; padding:0; margin:0; }
@@ -285,7 +290,8 @@
   .hat-card li:last-child{ margin-bottom:0; }
   .hat-card li::before{ content:''; position:absolute; left:0; top:7px; width:5px; height:5px; border-radius:50%; background:var(--cyan); }
   .hats-note{ text-align:center; color:var(--muted); font-size:13.5px; margin-top:32px; font-style:italic; }
-  #radar-svg{ width:100%; max-width:420px; height:auto; }
+  #radar-svg{ width:100%; max-width:460px; height:auto; }
+  .radar-note{ text-align:center; font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--muted); margin-top:4px; }
   .radar-poly{ transform-origin:170px 170px; transform:scale(0); transition:transform .8s ease; fill:var(--cyan); fill-opacity:0.18; stroke:var(--cyan); }
   .visible .radar-poly{ transform:scale(1); }
   .radar-axis{ opacity:0; transition:opacity .6s ease; stroke:var(--border); }
@@ -397,7 +403,7 @@
      needed so the max-height collapse transition actually clips; badge tooltips are a
      separate fixed-position element appended near <body>, so they're never affected by
      this ancestor's overflow either way. */
-  .stack-group{ margin-bottom:76px; transition:opacity .3s ease, max-height .3s ease; }
+  .stack-group{ margin-bottom:52px; transition:opacity .3s ease, max-height .3s ease; }
   .stack-group__head{
     font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--muted); letter-spacing:1.5px;
     text-transform:uppercase; margin-bottom:16px;
@@ -409,13 +415,17 @@
     font-size:12px; padding:6px 14px; border-radius:4px; color:var(--text); transition:all .2s ease;
     position:relative; cursor:default;
   }
+  [data-category="ran"] .badge{ border-left:3px solid var(--cyan); font-weight:500; }
+  [data-category="built"] .badge, [data-category="own"] .badge{ border-left:3px solid var(--amber); }
+  [data-category="used"] .badge{ color:var(--muted); }
+  [data-category="familiar"] .badge{ color:var(--muted); border-style:dashed; background:transparent; }
   .badge:hover{ border-color:var(--cyan); color:var(--cyan); box-shadow:0 0 8px rgba(0,200,240,0.3); }
   .badge.is-active{ border-color:var(--cyan); color:var(--cyan); box-shadow:0 0 8px rgba(0,200,240,0.3); }
 
   /* ---------- PROJECTS ---------- */
   .project-grid{ display:grid; grid-template-columns:1fr; gap:20px; }
   @media (min-width:768px){ .project-grid{ grid-template-columns:repeat(2,1fr); } }
-  @media (min-width:1024px){ .project-grid{ grid-template-columns:repeat(3,1fr); } }
+  @media (min-width:1500px){ .project-grid{ grid-template-columns:repeat(4,1fr); } }
   .project-card{
     background:var(--surface); border:1px solid var(--border); border-top:3px solid var(--cyan);
     border-radius:6px; transition:transform .25s ease, box-shadow .25s ease;
@@ -424,7 +434,9 @@
   .project-card--amber{ border-top-color:var(--amber); }
   .project-card:hover{ transform:translateY(-4px); box-shadow:0 12px 30px rgba(0,0,0,0.35); }
   .project-card__head{ padding:26px; background:none; border:none; width:100%; text-align:left; color:inherit; display:block; }
-  .project-card__icon{ font-size:26px; margin-bottom:14px; }
+  .project-card__icon{ width:28px; height:28px; margin-bottom:14px; color:var(--cyan); }
+  .project-card--amber .project-card__icon{ color:var(--amber); }
+  .project-card__icon svg{ width:100%; height:100%; display:block; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
   .project-card__title{ font-size:18px; font-weight:500; margin-bottom:8px; display:flex; align-items:center; justify-content:space-between; gap:8px; }
   .project-card__expand-icon{ font-family:'JetBrains Mono',monospace; font-size:13px; color:var(--muted); transition:transform .25s ease; }
   .project-card.is-open .project-card__expand-icon{ transform:rotate(45deg); }
@@ -574,7 +586,7 @@
     <h1 class="hero__name">AASHISH CHHABRA</h1>
     <p class="hero__subtitle">Platform Engineering &amp; Architecture Leader</p>
 
-    <p class="hero__ribbon mono">12+ Years<span class="sep">·</span>170+ Repos, One Pipeline<span class="sep">·</span>~390 Servers Administered</p>
+    <p class="hero__ribbon mono"><span class="rb">12+ Years</span><span class="sep">·</span><span class="rb">170+ Repos, One Pipeline</span><span class="sep">·</span><span class="rb">~390 Servers Administered</span></p>
     <p class="hero__hint" id="heroHint">click an amber node to explore · drag to rotate (desktop)</p>
 
     <div class="hero__actions">
@@ -601,7 +613,7 @@
         <p class="about__availability"><strong>Open to senior engineering and leadership roles</strong> in India, Australia and the UK. Based in Noida, India.<br><strong>Australia:</strong> Permanent Resident with full work rights. <strong>UK:</strong> visa sponsorship required.</p>
       </div>
       <div class="about__radar reveal">
-        <div id="radar-svg"></div>
+        <div style="width:100%;max-width:460px;"><div id="radar-svg"></div><p class="radar-note">Self-assessed depth, scored out of 10</p></div>
       </div>
     </div>
   </div>
@@ -862,7 +874,7 @@
     <div class="project-grid" id="projectGrid">
       <div class="project-card reveal" data-project="kaas">
         <button class="project-card__head" aria-expanded="false">
-          <div class="project-card__icon" role="img" aria-label="Package">📦</div>
+          <div class="project-card__icon" role="img" aria-label="Package"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg></div>
           <div class="project-card__title">Kafka-as-a-Service <span class="project-card__expand-icon">+</span></div>
           <p class="project-card__desc">Managed, multi-tenant Kafka product for Airtel B2B Cloud</p>
           <span class="project-card__impact-label">IMPACT</span>
@@ -876,7 +888,7 @@
 
       <div class="project-card project-card--amber reveal" data-project="cicd">
         <button class="project-card__head" aria-expanded="false">
-          <div class="project-card__icon" role="img" aria-label="Counterclockwise arrows">🔄</div>
+          <div class="project-card__icon" role="img" aria-label="Counterclockwise arrows"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14-4M4 13a8 8 0 0 0 14 4"/><path d="M6 3v4h4M18 21v-4h-4"/></svg></div>
           <div class="project-card__title">CI/CD Framework <span class="project-card__expand-icon">+</span></div>
           <p class="project-card__desc">Marker-file framework connecting repos to shared pipelines</p>
           <span class="project-card__impact-label">IMPACT</span>
@@ -889,7 +901,7 @@
 
       <div class="project-card reveal" data-project="wizmigration">
         <button class="project-card__head" aria-expanded="false">
-          <div class="project-card__icon" role="img" aria-label="Lock">🔒</div>
+          <div class="project-card__icon" role="img" aria-label="Lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
           <div class="project-card__title">Security Tooling Cutover <span class="project-card__expand-icon">+</span></div>
           <p class="project-card__desc">Central image-scanning migration across the repo estate</p>
           <span class="project-card__impact-label">IMPACT</span>
@@ -902,7 +914,7 @@
 
       <div class="project-card project-card--amber reveal" data-project="kafka">
         <button class="project-card__head" aria-expanded="false">
-          <div class="project-card__icon" role="img" aria-label="Incoming envelope">📨</div>
+          <div class="project-card__icon" role="img" aria-label="Incoming envelope"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div>
           <div class="project-card__title">Kafka Platform <span class="project-card__expand-icon">+</span></div>
           <p class="project-card__desc">Engineered and ran a high-volume Kafka platform for Airtel</p>
           <span class="project-card__impact-label">IMPACT</span>
@@ -916,7 +928,7 @@
 
       <div class="project-card reveal" data-project="cloudera">
         <button class="project-card__head" aria-expanded="false">
-          <div class="project-card__icon" role="img" aria-label="Desktop computer">🖥️</div>
+          <div class="project-card__icon" role="img" aria-label="Desktop computer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div>
           <div class="project-card__title">Cloudera Scale-Up <span class="project-card__expand-icon">+</span></div>
           <p class="project-card__desc">Sole administrator of a growing production platform</p>
           <span class="project-card__impact-label">IMPACT</span>
@@ -933,7 +945,7 @@
 
       <div class="project-card project-card--amber reveal" data-project="cdp">
         <button class="project-card__head" aria-expanded="false">
-          <div class="project-card__icon" role="img" aria-label="High voltage">⚡</div>
+          <div class="project-card__icon" role="img" aria-label="High voltage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div>
           <div class="project-card__title">CDH → CDP Migration <span class="project-card__expand-icon">+</span></div>
           <p class="project-card__desc">Major platform upgrade, plus a zero-downtime server swap</p>
           <span class="project-card__impact-label">IMPACT</span>
@@ -946,7 +958,7 @@
 
       <div class="project-card reveal" data-project="ocp">
         <button class="project-card__head" aria-expanded="false">
-          <div class="project-card__icon" role="img" aria-label="Ship">🚢</div>
+          <div class="project-card__icon" role="img" aria-label="Ship"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17c2 1.5 4 1.5 6 0s4-1.500 6 0 4 1.500 6 0"/><path d="M5 14 3 10h18l-2 4M8 10V6h8v4M12 3v3"/></svg></div>
           <div class="project-card__title">Container Migration <span class="project-card__expand-icon">+</span></div>
           <p class="project-card__desc">Microservices fleet migration</p>
           <span class="project-card__impact-label">IMPACT</span>
@@ -959,7 +971,7 @@
 
       <div class="project-card project-card--amber reveal" data-project="observability">
         <button class="project-card__head" aria-expanded="false">
-          <div class="project-card__icon" role="img" aria-label="Eye">👁️</div>
+          <div class="project-card__icon" role="img" aria-label="Eye"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div>
           <div class="project-card__title">Full-Stack Observability <span class="project-card__expand-icon">+</span></div>
           <p class="project-card__desc">End-to-end platform and application monitoring</p>
           <span class="project-card__impact-label">IMPACT</span>
@@ -1977,7 +1989,7 @@
 
   function buildRadar(){
     var container = document.getElementById('radar-svg');
-    var size = 340, center = 170, maxR = 100, pad = 45;
+    var size = 340, center = 170, maxR = 125, pad = 60;
     var svgNS = 'http://www.w3.org/2000/svg';
     var svg = document.createElementNS(svgNS, 'svg');
     svg.setAttribute('viewBox', (-pad) + ' ' + (-pad) + ' ' + (size + pad * 2) + ' ' + (size + pad * 2));
@@ -2033,12 +2045,12 @@
     });
 
     radarData.forEach(function(d, i){
-      var p = pointFor(i, maxR + 30);
+      var p = pointFor(i, maxR + 22);
       var text = document.createElementNS(svgNS, 'text');
       text.setAttribute('x', p.x); text.setAttribute('y', p.y);
       text.setAttribute('class', 'radar-label');
       text.setAttribute('font-family', 'JetBrains Mono, monospace');
-      text.setAttribute('font-size', '9.5');
+      text.setAttribute('font-size', '12');
       var anchor = 'middle';
       if (p.x < center - 10) anchor = 'end';
       else if (p.x > center + 10) anchor = 'start';
@@ -2047,7 +2059,7 @@
       d.label.forEach(function(line, li){
         var tspan = document.createElementNS(svgNS, 'tspan');
         tspan.setAttribute('x', p.x);
-        tspan.setAttribute('dy', li === 0 ? ((lineCount - 1) * -5.5) : 11);
+        tspan.setAttribute('dy', li === 0 ? ((lineCount - 1) * -7) : 14);
         tspan.textContent = line;
         text.appendChild(tspan);
       });
