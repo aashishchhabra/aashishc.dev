@@ -31,12 +31,22 @@ from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import mm
+from reportlab.pdfbase import pdfmetrics
+from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.platypus import HRFlowable, KeepTogether, Paragraph, SimpleDocTemplate, Spacer
 
 ROOT = Path(__file__).resolve().parent.parent
 FACTS_PATH = Path(__file__).resolve().parent / "facts.yaml"
 
 ACCENT_HEX, TEXT_HEX, MUTED_HEX = "0B6E8A", "101826", "4A5B6E"
+
+# Liberation Sans (SIL OFL, metric-compatible with Helvetica/Arial) is bundled and
+# embedded in the PDFs so bullets and text extract cleanly in any parser, instead of
+# relying on the viewer's built-in Helvetica.
+FONT_DIR = Path(__file__).resolve().parent / "fonts"
+for _name, _file in (("LibSans", "Regular"), ("LibSans-Bold", "Bold"), ("LibSans-Italic", "Italic"), ("LibSans-BoldItalic", "BoldItalic")):
+    pdfmetrics.registerFont(TTFont(_name, str(FONT_DIR / ("LiberationSans-" + _file + ".ttf"))))
+pdfmetrics.registerFontFamily("LibSans", normal="LibSans", bold="LibSans-Bold", italic="LibSans-Italic", boldItalic="LibSans-BoldItalic")
 
 COUNTRIES = {
     "india": {
@@ -144,17 +154,17 @@ def esc(text):
 def pdf_styles(scale):
     accent, text, muted = (colors.HexColor("#" + h) for h in (ACCENT_HEX, TEXT_HEX, MUTED_HEX))
 
-    def st(name, size, font="Helvetica", color=text, lead=1.36, **kw):
+    def st(name, size, font="LibSans", color=text, lead=1.36, **kw):
         return ParagraphStyle(name, fontName=font, fontSize=size * scale, leading=size * scale * lead, textColor=color, **kw)
 
     return {
-        "name": st("name", 20, "Helvetica-Bold", lead=1.2, spaceAfter=3),
+        "name": st("name", 20, "LibSans-Bold", lead=1.2, spaceAfter=3),
         "role": st("role", 12, color=accent, spaceAfter=6),
         "contact": st("contact", 9, color=muted, spaceAfter=4),
-        "status": st("status", 9.4, "Helvetica-Bold", color=accent, spaceAfter=6),
-        "h": st("h", 10.8, "Helvetica-Bold", color=accent, spaceBefore=9, spaceAfter=4, keepWithNext=1),
-        "job": st("job", 10.2, "Helvetica-Bold", spaceAfter=1, keepWithNext=1),
-        "meta": st("meta", 8.9, "Helvetica-Oblique", color=muted, spaceAfter=3, keepWithNext=1),
+        "status": st("status", 9.4, "LibSans-Bold", color=accent, spaceAfter=6),
+        "h": st("h", 10.8, "LibSans-Bold", color=accent, spaceBefore=9, spaceAfter=4, keepWithNext=1),
+        "job": st("job", 10.2, "LibSans-Bold", spaceAfter=1, keepWithNext=1),
+        "meta": st("meta", 8.9, "LibSans-Italic", color=muted, spaceAfter=3, keepWithNext=1),
         "bullet": st("bullet", 9.2, leftIndent=11, firstLineIndent=-8, spaceAfter=2.5, allowWidows=0, allowOrphans=0),
         "body": st("body", 9.2, spaceAfter=4),
         "tools": st("tools", 8.7, color=muted, leftIndent=3, spaceAfter=2),
