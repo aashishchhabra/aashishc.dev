@@ -31,7 +31,7 @@ from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import mm
-from reportlab.platypus import HRFlowable, Paragraph, SimpleDocTemplate, Spacer
+from reportlab.platypus import HRFlowable, KeepTogether, Paragraph, SimpleDocTemplate, Spacer
 
 ROOT = Path(__file__).resolve().parent.parent
 FACTS_PATH = Path(__file__).resolve().parent / "facts.yaml"
@@ -154,7 +154,7 @@ def pdf_styles(scale):
         "h": st("h", 10.8, "Helvetica-Bold", color=accent, spaceBefore=9, spaceAfter=4, keepWithNext=1),
         "job": st("job", 10.2, "Helvetica-Bold", spaceAfter=1, keepWithNext=1),
         "meta": st("meta", 8.9, "Helvetica-Oblique", color=muted, spaceAfter=3, keepWithNext=1),
-        "bullet": st("bullet", 9.2, leftIndent=11, firstLineIndent=-8, spaceAfter=2.5),
+        "bullet": st("bullet", 9.2, leftIndent=11, firstLineIndent=-8, spaceAfter=2.5, allowWidows=0, allowOrphans=0),
         "body": st("body", 9.2, spaceAfter=4),
         "tools": st("tools", 8.7, color=muted, leftIndent=3, spaceAfter=2),
     }
@@ -182,7 +182,12 @@ def render_pdf(key, blocks, path):
             story.append(Paragraph("• <b>" + esc(payload[0]) + ":</b> " + esc(payload[1]), s["bullet"]))
         elif kind in ("body", "tools"):
             label, text = payload
-            story.append(Paragraph(("<b>" + esc(label) + "</b>" if label else "") + esc(text), s[kind]))
+            para = Paragraph(("<b>" + esc(label) + "</b>" if label else "") + esc(text), s[kind])
+            if kind == "tools" and story:
+                # Keep a role's tools line on the same page as its last bullet.
+                story.append(KeepTogether([story.pop(), para]))
+            else:
+                story.append(para)
         else:
             story.append(Paragraph(esc(payload), s[kind]))
     doc.build(story)
