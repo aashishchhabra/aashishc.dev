@@ -59,7 +59,7 @@ COUNTRIES = {
         "sections": ["summary", "key_achievements", "skills", "experience", "credentials", "awards", "education", "referees"],
         "summary_heading": "EXECUTIVE SUMMARY",
         "show_tools": True,
-        "font_scale": 1.08,
+        "font_scale": 1.01,
     },
     "uk_europe": {
         "label": "UK",
@@ -154,7 +154,7 @@ def pdf_styles(scale):
         "role": st("role", 12, color=accent, spaceAfter=6),
         "contact": st("contact", 9, color=muted, spaceAfter=4),
         "status": st("status", 9.4, "Helvetica-Bold", color=accent, spaceAfter=6),
-        "h": st("h", 10.8, "Helvetica-Bold", color=accent, spaceBefore=9, spaceAfter=4),
+        "h": st("h", 10.8, "Helvetica-Bold", color=accent, spaceBefore=9, spaceAfter=4, keepWithNext=1),
         "job": st("job", 10.2, "Helvetica-Bold", spaceAfter=1, keepWithNext=1),
         "meta": st("meta", 8.9, "Helvetica-Oblique", color=muted, spaceAfter=3, keepWithNext=1),
         "bullet": st("bullet", 9.2, leftIndent=11, firstLineIndent=-8, spaceAfter=2.5),
