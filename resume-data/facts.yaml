@@ -206,7 +206,7 @@ experience:
         text: "Supported the big-data ETL workloads running on it, including Spark and Ab Initio jobs, and helped developers tune the performance of their queries and job stages."
       - register_id: "R13/R14"
         tier: 1
-        text: "Planned the migration from CDH 5.8 to CDP 7.1.6 in partnership with developers and operations, and planned and executed the replacement of the NameNode server with no business downtime."
+        text: "Planned and carried out the administration side of the migration from CDH 5.8 to CDP 7.1.6, while developer teams migrated their ETL jobs, and planned and executed the replacement of the NameNode server with no business downtime."
       - register_id: "R15"
         tier: 1
         text: "Planned and deployed disaster recovery for the production platform."
