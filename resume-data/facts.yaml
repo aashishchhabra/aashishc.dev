@@ -69,8 +69,8 @@ summary:
     Python, Cloudera, Elastic.
     Personally built a central CI/CD framework serving 170+ repositories; service
     owner and technical lead of Kafka-as-a-Service for Airtel B2B Cloud.
-  # Australia: executive summary. Story and way of working only; the numbers
-  # live in key_achievements so the two don't repeat each other.
+  # Australia: executive summary. Story and way of working; the numbers live in
+  # the role bullets (there is no separate highlights section).
   australia: >-
     Hands-on platform engineering and architecture leader with 12+ years of
     experience. My career has moved from application development, to running
@@ -92,25 +92,6 @@ summary:
     technical lead of Kafka-as-a-Service, a managed multi-tenant Kafka platform
     for Airtel B2B Cloud customers. Line and functional leader across Development
     and DevOps who remains hands-on.
-
-# Australia only: headline numbers, one line each, worded differently from
-# the matching role bullets (which keep the full detail).
-key_achievements:
-  - register_id: "R24/R25"
-    label: "Central CI/CD framework"
-    text: "built it myself in Groovy; it now serves 170+ repositories, and switched their image scanning to Wiz in one central change"
-  - register_id: "owner-stated"
-    label: "GitHub Enterprise Server platform"
-    text: "leading the current initiative to deploy and set up GitHub Enterprise Server with GitHub Actions runners as an on-premises DevSecOps platform for the Airtel B2B Cloud team"
-  - register_id: "R31"
-    label: "Kafka-as-a-Service"
-    text: "service owner and technical lead of a multi-tenant managed Kafka platform for Airtel B2B Cloud customers"
-  - register_id: "R17"
-    label: "Kafka at scale"
-    text: "9 bare-metal brokers carrying about 40 Gbps of combined traffic"
-  - register_id: "R11/R12/R16/R14"
-    label: "Large data platform"
-    text: "owned a production Cloudera Hadoop platform end to end as it grew to about 390 servers and 19 PB, including a NameNode replacement with no business downtime"
 
 # India only: dense keyword block (job portals match on skills).
 key_skills:

@@ -12,7 +12,7 @@ Requires: pyyaml, reportlab, python-docx
 Each country is a genuinely different document (length, sections, order), per
 the conventions researched for that market:
     India        3 pages  short summary, dense key-skills block, tools per role
-    Australia    3 pages  work rights up front, key achievements, full role
+    Australia    3 pages  work rights up front, full role
                           detail, referees line
     UK           3 pages  titled as a CV, personal profile, tight bullets,
                           sponsorship stated
@@ -56,10 +56,10 @@ COUNTRIES = {
         "phones": ["phone_australia", "phone_india"],
         "max_tier": 3,
         "expected_pages": 3,
-        "sections": ["summary", "key_achievements", "skills", "experience", "credentials", "awards", "education", "referees"],
+        "sections": ["summary", "skills", "experience", "credentials", "awards", "education", "referees"],
         "summary_heading": "EXECUTIVE SUMMARY",
         "show_tools": True,
-        "font_scale": 1.01,
+        "font_scale": 1.08,
     },
     "uk_europe": {
         "label": "UK",
@@ -106,9 +106,6 @@ def build_blocks(key, facts):
     for section in cfg["sections"]:
         if section == "summary":
             blocks += [("h", cfg["summary_heading"]), ("body", (None, facts["summary"][key]))]
-        elif section == "key_achievements":
-            blocks.append(("h", "KEY ACHIEVEMENTS"))
-            blocks += [("lbullet", (a["label"], a["text"])) for a in facts["key_achievements"]]
         elif section == "key_skills":
             blocks += [("h", "KEY SKILLS"), ("body", (None, ", ".join(facts["key_skills"])))]
         elif section == "skills":
