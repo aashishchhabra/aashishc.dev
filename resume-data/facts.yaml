@@ -57,7 +57,7 @@ au_voice_sms_available: true
 
 # One-line status shown directly under the contact line, per country.
 status_line:
-  australia: "Work rights: Australian Permanent Resident (subclass 190). Full work rights, no employer sponsorship required."   # R45
+  australia: "Work rights: Australian Permanent Resident (subclass 190). Full work rights, no employer sponsorship required. Currently based in Noida, India; ready to relocate to Melbourne, Victoria within 45 days of receiving an offer."   # R45 + owner-stated
   uk_europe: "Right to work: requires UK Skilled Worker visa sponsorship."   # owner-stated
 
 summary:
@@ -122,11 +122,11 @@ experience:
     employer: "Xtelify Limited (the Airtel engineering organisation; formerly Bharti Airtel Limited)"
     location: "Gurugram, India"
     period: "December 2024 – Present"
-    tools: "Jenkins, Bitbucket, GitHub Enterprise Server, GitHub Actions, Groovy, Black Duck, Coverity, Wiz, OpenShift, Kubernetes, Docker, Helm, Argo CD, Apache Airflow, React, Smithy, Java Spring Boot, Temporal, PostgreSQL, Redis, Prometheus, Grafana, OpenTelemetry, Elastic, Claude Code"
+    tools: "Jenkins, Bitbucket, GitHub Enterprise Server, GitHub Actions, Groovy, CloudNativePG, Black Duck, Coverity, Wiz, OpenShift, Kubernetes, Docker, Helm, Argo CD, Apache Airflow, React, Smithy, Java Spring Boot, Temporal, PostgreSQL, Redis, Prometheus, Grafana, OpenTelemetry, Elastic, Claude Code"
     bullets:
       - register_id: "R24"
         tier: 1
-        text: "Personally built and maintain, with my team, a central marker-file-driven CI/CD framework: a repository needs only a small marker file to be wired automatically into shared build, test and security-scan pipelines. It serves 170+ repositories across many projects and business lines. The framework is written in Groovy, with a lot of Groovy functions."
+        text: "Personally built and maintain, with my team, a central marker-file-driven CI/CD framework: a repository needs only a small marker file to be wired automatically into shared build, test and security-scan pipelines. It serves 170+ repositories across many projects and business lines. The framework is written in Groovy, with pipeline templates and Groovy functions. Onboarding a new project takes about 30 minutes; before the framework, a DevOps engineer needed more than 4 days to clone the pipeline, test it and configure webhooks."
       - register_id: "R25/R26"
         tier: 1
         text: "Moved image security scanning from Prisma Cloud to Wiz across 170+ repositories in one central change, with no repository-level work for developers; Black Duck and Coverity continue to run alongside it."
@@ -144,10 +144,10 @@ experience:
         text: "Implemented OpenTelemetry for Kafka-as-a-Service observability, alongside Prometheus, Grafana and Elastic monitoring of the service and the clusters it creates."
       - register_id: "R30"
         tier: 1
-        text: "Contribute to the architecture and packaging of CDE (Converged Data Engine), Airtel's in-house Data Mesh platform, as a B2B Cloud service, covering the cloud environment, networks, sign-in integration and customer readiness."
+        text: "Contribute to the architecture and packaging of CDE (Converged Data Engine), Airtel's in-house Data Mesh platform, as a B2B Cloud service, covering the cloud environment, networks, authentication integration and customer readiness."
       - register_id: "R27"
         tier: 2
-        text: "From early 2024, was responsible for the Airflow environments and automatic environment creation in CDE's internal build, then handed their day-to-day running to the support and BAU team once internal teams were using them."
+        text: "From early 2024, led the Airflow environments and automatic environment creation in CDE's internal build: defined what the Jenkins pipeline and Helm chart had to support and directed the engineer who wrote them. They now deploy 50+ Airflow environments, each in its own Kubernetes namespace with its own CloudNativePG operator. Handed day-to-day running to the support and BAU team once internal teams were using them."
       - register_id: "R34/R35"
         tier: 1
         text: "Provide line and functional leadership across Development and DevOps: hiring and interviewing, mentoring, performance reviews, talent discussions and technical direction."
@@ -169,7 +169,7 @@ experience:
         text: "Engineered and ran a Kafka platform on 9 bare-metal brokers carrying about 40 Gbps of combined traffic (bytes in plus bytes out, including replication), taking in streaming data from across India."
       - register_id: "R17"
         tier: 2
-        text: "Automated cluster creation with Python and Ansible, ran Kerberos and SCRAM sign-in on separate ports, added Cruise Control rebalancing, Grafana dashboards and phone alerts, and tuned the operating system (network buffers, interrupt handling, file-handle limits) to keep up with traffic."
+        text: "Automated cluster creation with Python and Ansible, ran Kerberos and SCRAM authentication on separate ports, added Cruise Control rebalancing, Grafana dashboards and phone alerts, and tuned the operating system (network buffers, interrupt handling, file-handle limits) to keep up with traffic."
       - register_id: "R18"
         tier: 1
         text: "Set Airtel's Elastic Stack monitoring standards (central logging, centrally managed agents on VMs, bare metal and Kubernetes, application tracing) and drove adoption before handing it on."
@@ -178,7 +178,7 @@ experience:
         text: "Led and contributed to moving applications from Docker Swarm and server installs to OpenShift; deployed Helm charts, troubleshot production container workloads and hardened them with security contexts."
       - register_id: "R20"
         tier: 2
-        text: "Set up Spark Operator, Trino (community Helm charts, company sign-in) and JupyterHub (LDAP sign-in) for developer teams."
+        text: "Set up Spark Operator, Trino (community Helm charts, company authentication) and JupyterHub (LDAP authentication) for developer teams."
       - register_id: "owner-stated"
         tier: 2
         text: "Wrote Airflow DAGs to schedule housekeeping jobs, and Python and shell scripts that raise alerts from systems with no built-in alerting, including open-source tools whose alerting is limited to the paid enterprise edition."
@@ -248,13 +248,13 @@ experience:
 
 skills:
   - category: "Platform & Data"
-    items: ["Apache Kafka", "Cloudera CDH/CDP", "Hortonworks HDP", "Apache Hive", "Sqoop", "Spark Operator", "Trino", "YARN", "Zookeeper", "Apache Airflow"]
+    items: ["Apache Kafka", "Cloudera CDH/CDP", "Hortonworks HDP", "Apache Hive", "Sqoop", "Oozie", "Pig", "HDFS", "Ambari", "Knox", "Spark Operator", "Trino", "YARN", "Zookeeper", "Apache Airflow"]
   - category: "CI/CD & Security"
     items: ["Jenkins", "Central CI/CD framework (marker-file driven)", "Argo CD", "Helm", "Ansible", "GitHub Enterprise Server", "GitHub Actions", "Black Duck", "Coverity", "Wiz", "Temporal"]
   - category: "Security"
     items: ["Software composition analysis (SCA)", "SAST", "Container image scanning", "Remediating VAPT findings (removing or upgrading vulnerable libraries)", "Linux VM hardening", "Container compliance (removing vulnerabilities and exposed secrets in environment variables in Kubernetes deployments)", "HashiCorp Vault (credential storage, Vault Agent Injector on Kubernetes)"]
   - category: "Containers & Cloud"
-    items: ["OpenShift (OCP)", "Kubernetes", "Docker", "Docker Swarm", "Airtel B2B Cloud", "Microsoft Azure (AZ-900 certified)"]
+    items: ["OpenShift (OCP)", "Kubernetes", "Docker", "Docker Swarm", "CloudNativePG", "Airtel B2B Cloud", "Microsoft Azure (AZ-900 certified)"]
   - category: "Observability"
     items: ["Elastic Stack (ELK)", "Prometheus", "Grafana", "OpenTelemetry", "Kafka UI"]
   - category: "Languages & Data Stores"

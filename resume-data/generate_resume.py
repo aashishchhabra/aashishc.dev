@@ -58,8 +58,8 @@ COUNTRIES = {
         "expected_pages": 3,
         "sections": ["summary", "skills", "experience", "credentials", "awards", "education", "referees"],
         "summary_heading": "EXECUTIVE SUMMARY",
-        "show_tools": True,
-        "font_scale": 1.08,
+        "show_tools": 2,
+        "font_scale": 1.10,
     },
     "uk_europe": {
         "label": "UK",
@@ -113,11 +113,12 @@ def build_blocks(key, facts):
             blocks += [("body", (g["category"] + ": ", ", ".join(g["items"]))) for g in facts["skills"]]
         elif section == "experience":
             blocks.append(("h", "PROFESSIONAL EXPERIENCE"))
-            for job in facts["experience"]:
+            for idx, job in enumerate(facts["experience"]):
                 blocks.append(("job", (job["title"], job["employer"])))
                 blocks.append(("meta", job["period"] + "  |  " + job["location"]))
                 blocks += [("bullet", b["text"]) for b in job["bullets"] if b["tier"] <= cfg["max_tier"]]
-                if cfg["show_tools"]:
+                # show_tools: True = every role; an int N = only the N most recent roles.
+                if cfg["show_tools"] is True or (cfg["show_tools"] and idx < cfg["show_tools"]):
                     blocks.append(("tools", ("Tools: ", job["tools"])))
                 blocks.append(("gap", None))
         elif section == "credentials":
