@@ -11,12 +11,14 @@
 <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png">
 <link rel="canonical" href="https://aashishc.dev/">
+<meta name="theme-color" content="#070D1A">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Aashish Chhabra", "url": "https://aashishc.dev/", "jobTitle": "Senior Lead Engineer", "worksFor": {"@type": "Organization", "name": "Xtelify Limited"}, "address": {"@type": "PostalAddress", "addressLocality": "Noida", "addressRegion": "Uttar Pradesh", "addressCountry": "IN"}, "sameAs": ["https://www.linkedin.com/in/aashishchhabra", "https://blog.aashishc.dev/"]}</script>
 
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://aashishc.dev/">
 <meta property="og:site_name" content="aashishc.dev">
 <meta property="og:title" content="Aashish Chhabra — Platform Engineering &amp; Architecture Leader">
-<meta property="og:description" content="Platform engineering and architecture leader with 12+ years of experience. Owns Kafka-as-a-Service, built a CI/CD framework spanning 170+ repos. Explore an interactive ops console, not a resume.">
+<meta property="og:description" content="Platform engineering and architecture leader with 12+ years of experience. Owns Kafka-as-a-Service, built a CI/CD framework spanning 170+ repos. Career, projects and résumés for India, Australia and the UK.">
 <meta property="og:image" content="https://aashishc.dev/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -24,7 +26,7 @@
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Aashish Chhabra — Platform Engineering &amp; Architecture Leader">
-<meta name="twitter:description" content="Platform engineering and architecture leader with 12+ years of experience. Explore an interactive ops console, not a resume.">
+<meta name="twitter:description" content="Platform engineering and architecture leader with 12+ years of experience. Career, projects and résumés for India, Australia and the UK.">
 <meta name="twitter:image" content="https://aashishc.dev/og-image.png">
 
 <script>
@@ -33,6 +35,7 @@
       var saved = localStorage.getItem('theme');
       var theme = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
       document.documentElement.setAttribute('data-theme', theme);
+      document.querySelector('meta[name="theme-color"]').content = theme === 'light' ? '#F4F7FB' : '#070D1A';
     } catch(e){}
   })();
 </script>
@@ -69,15 +72,15 @@
   .nav__right{ display:flex; align-items:center; gap:14px; }
   .theme-toggle{
     background:none; border:1px solid var(--border); border-radius:6px; padding:6px 9px;
-    color:var(--muted); font-size:14px; line-height:1; transition:all .2s ease;
+    color:var(--muted); font-size:14px; line-height:1; transition:color .2s ease, background-color .2s ease, border-color .2s ease, box-shadow .2s ease, transform .2s ease;
   }
   .theme-toggle:hover{ border-color:var(--cyan); color:var(--cyan); }
   .cmdk-trigger{
     display:flex; align-items:center; gap:6px; background:none; border:1px solid var(--border); border-radius:6px;
-    padding:6px 10px; color:var(--muted); font-size:11.5px; transition:all .2s ease;
+    padding:6px 10px; color:var(--muted); font-size:12px; transition:color .2s ease, background-color .2s ease, border-color .2s ease, box-shadow .2s ease, transform .2s ease;
   }
   .cmdk-trigger:hover{ border-color:var(--cyan); color:var(--cyan); }
-  .cmdk-trigger kbd{ font-family:'JetBrains Mono',monospace; font-size:10.5px; }
+  .cmdk-trigger kbd{ font-family:'JetBrains Mono',monospace; font-size:12px; }
   @media (max-width:520px){ .cmdk-trigger .cmdk-trigger__label{ display:none; } }
 
   .cmdk-overlay{
@@ -103,7 +106,7 @@
     padding:11px 12px; border-radius:6px; cursor:pointer; font-size:13.5px; color:var(--text);
   }
   .cmdk-item__label{ display:flex; align-items:center; gap:10px; }
-  .cmdk-item__hint{ font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--muted); }
+  .cmdk-item__hint{ font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--muted); }
   .cmdk-item.is-active{ background:var(--bg); }
   :root[data-theme="light"] .cmdk-item.is-active{ background:#EEF3F9; }
   .cmdk-item.is-active .cmdk-item__hint{ color:var(--cyan); }
@@ -165,7 +168,7 @@
   .data-tooltip{
     position:fixed; z-index:300; max-width:240px; white-space:normal;
     background:var(--surface); border:1px solid var(--cyan); color:var(--text);
-    padding:8px 12px; border-radius:4px; font-size:11.5px; line-height:1.5;
+    padding:8px 12px; border-radius:4px; font-size:12px; line-height:1.5;
     box-shadow:0 0 12px rgba(0,200,240,0.3);
     opacity:0; pointer-events:none; transform:translateY(4px);
     transition:opacity .15s ease, transform .15s ease;
@@ -202,7 +205,7 @@
   .hero__ribbon .rb{ white-space:nowrap; display:inline-block; }
   @media (max-width:560px){ .hero__ribbon .rb{ display:block; } .hero__ribbon span.sep{ display:none; } .hero__ribbon{ line-height:1.8; } }
   .hero__hint{
-    font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--muted); margin:0 0 36px;
+    font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--muted); margin:0 0 36px;
     opacity:0; transform:translateY(24px);
     animation:heroIn .6s ease forwards; animation-delay:.45s;
   }
@@ -217,7 +220,7 @@
   .btn{
     display:inline-flex; align-items:center; gap:8px;
     padding:13px 26px; border-radius:6px; font-family:'JetBrains Mono',monospace; font-size:13px; font-weight:500;
-    border:1px solid var(--border); transition:all .2s ease;
+    border:1px solid var(--border); transition:color .2s ease, background-color .2s ease, border-color .2s ease, box-shadow .2s ease, transform .2s ease;
   }
   .btn--primary{ background:var(--cyan); color:#052330; border-color:var(--cyan); }
   :root[data-theme="light"] .btn--primary, :root[data-theme="light"] .filter-pill.is-active{ color:#fff; }
@@ -228,17 +231,17 @@
   /* ---------- RESUME PICKER ---------- */
   .resume-picker{ margin-bottom:28px; }
   .resume-picker__label{
-    display:block; font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--muted);
+    display:block; font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--muted);
     letter-spacing:1px; text-transform:uppercase; margin-bottom:10px;
   }
   .resume-picker__links{ display:flex; flex-wrap:wrap; justify-content:center; gap:10px; }
   .resume-picker__link{
     display:inline-flex; align-items:center; gap:6px; padding:9px 16px; border-radius:6px;
     border:1px solid var(--border); font-family:'JetBrains Mono',monospace; font-size:12.5px;
-    color:var(--text); transition:all .2s ease;
+    color:var(--text); transition:color .2s ease, background-color .2s ease, border-color .2s ease, box-shadow .2s ease, transform .2s ease;
   }
   .resume-picker__link:hover{ border-color:var(--cyan); color:var(--cyan); }
-  .resume-picker__alt{ margin-top:12px; font-size:11.5px; color:var(--muted); }
+  .resume-picker__alt{ margin-top:12px; font-size:12px; color:var(--muted); }
   .resume-picker__alt a{ color:var(--muted); text-decoration:underline; text-underline-offset:3px; }
   .resume-picker__alt a:hover{ color:var(--cyan); }
 
@@ -261,8 +264,8 @@
   .section-note{ color:var(--muted); font-size:14.5px; margin:14px 0 40px; max-width:640px; }
 
   /* ---------- REVEAL ---------- */
-  .reveal{ opacity:0; transform:translateY(28px); transition:opacity .55s ease, transform .55s ease; }
-  .reveal.visible{ opacity:1; transform:translateY(0); }
+  .reveal-ready .reveal{ opacity:0; transform:translateY(28px); transition:opacity .55s ease, transform .55s ease; }
+  .reveal-ready .reveal.visible{ opacity:1; transform:translateY(0); }
 
   /* ---------- ABOUT ---------- */
   .about__grid{ display:grid; gap:56px; }
@@ -291,7 +294,7 @@
   .hat-card li::before{ content:''; position:absolute; left:0; top:7px; width:5px; height:5px; border-radius:50%; background:var(--cyan); }
   .hats-note{ text-align:center; color:var(--muted); font-size:13.5px; margin-top:32px; font-style:italic; }
   #radar-svg{ width:100%; max-width:460px; height:auto; }
-  .radar-note{ text-align:center; font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--muted); margin-top:4px; }
+  .radar-note{ text-align:center; font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--muted); margin-top:4px; }
   .radar-poly{ transform-origin:170px 170px; transform:scale(0); transition:transform .8s ease; fill:var(--cyan); fill-opacity:0.18; stroke:var(--cyan); }
   .visible .radar-poly{ transform:scale(1); }
   .radar-axis{ opacity:0; transition:opacity .6s ease; stroke:var(--border); }
@@ -301,20 +304,6 @@
   .radar-ring{ stroke:var(--border); }
   .radar-label{ fill:var(--muted); }
 
-  /* ---------- SIMULATED OPS WIDGET ---------- */
-  .ops-widget{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-bottom:8px; }
-  @media (max-width:640px){ .ops-widget{ grid-template-columns:1fr; } }
-  .ops-tile{
-    background:var(--surface); border:1px solid var(--border); border-radius:8px;
-    padding:16px 18px; display:flex; flex-direction:column; gap:8px;
-  }
-  .ops-tile__label{ font-size:10.5px; color:var(--muted); letter-spacing:1px; }
-  .ops-tile__value{ font-size:13px; color:var(--cyan); }
-  .ops-tile__value--big{ font-size:20px; color:var(--amber); }
-  .ops-tile__spark{ width:100%; height:40px; display:block; }
-  .ops-widget__caption{ font-size:11px; color:var(--muted); margin-bottom:40px; opacity:0.8; }
-
-  /* ---------- COMMAND CENTER (TERMINAL) ---------- */
   .terminal{
     background:#050B15; border:1px solid var(--border); border-radius:8px;
     overflow:hidden; box-shadow:0 20px 60px rgba(0,0,0,0.4);
@@ -365,7 +354,7 @@
     background:var(--bg); border:3px solid var(--cyan); cursor:pointer;
   }
   .scrubber__ticks{ display:flex; justify-content:space-between; margin-top:14px; }
-  .scrubber__tick{ font-family:'JetBrains Mono',monospace; font-size:11.5px; color:var(--muted); }
+  .scrubber__tick{ font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--muted); }
   .scrubber__tick.is-active{ color:var(--cyan); }
 
   .scrubber__card{
@@ -375,7 +364,7 @@
   .scrubber__top{ display:flex; align-items:flex-start; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:6px; }
   .scrubber__company{ color:var(--amber); font-weight:600; font-family:'Space Grotesk',sans-serif; font-size:15px; }
   .scrubber__tag{
-    font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--cyan);
+    font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--cyan);
     border:1px solid var(--border); border-radius:4px; padding:3px 8px; white-space:nowrap;
   }
   .scrubber__role{ font-size:19px; font-weight:500; margin-bottom:4px; }
@@ -384,7 +373,7 @@
 
   .metric-bar{ display:none; }
   .metric-bar.is-active{ display:block; }
-  .metric-bar__label{ display:flex; justify-content:space-between; font-family:'JetBrains Mono',monospace; font-size:11.5px; color:var(--muted); margin-bottom:8px; }
+  .metric-bar__label{ display:flex; justify-content:space-between; font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--muted); margin-bottom:8px; }
   .metric-bar__label strong{ color:var(--amber); }
   .metric-bar__track{ height:6px; background:var(--border); border-radius:3px; overflow:hidden; }
   .metric-bar__fill{ height:100%; background:linear-gradient(90deg, var(--cyan), var(--amber)); width:0%; transition:width 1s ease; border-radius:3px; }
@@ -394,7 +383,7 @@
   .filter-pill{
     background:transparent; border:1px solid var(--border); color:var(--muted);
     font-family:'JetBrains Mono',monospace; font-size:12px; padding:8px 16px; border-radius:20px;
-    transition:all .2s ease;
+    transition:color .2s ease, background-color .2s ease, border-color .2s ease, box-shadow .2s ease, transform .2s ease;
   }
   .filter-pill:hover{ color:var(--text); border-color:var(--cyan); }
   .filter-pill.is-active{ background:var(--cyan); color:#052330; border-color:var(--cyan); }
@@ -412,7 +401,7 @@
   .stack-group__badges{ display:flex; flex-wrap:wrap; gap:10px; }
   .badge{
     background:var(--surface); border:1px solid var(--border); font-family:'JetBrains Mono',monospace;
-    font-size:12px; padding:6px 14px; border-radius:4px; color:var(--text); transition:all .2s ease;
+    font-size:12px; padding:6px 14px; border-radius:4px; color:var(--text); transition:color .2s ease, background-color .2s ease, border-color .2s ease, box-shadow .2s ease, transform .2s ease;
     position:relative; cursor:default;
   }
   [data-category="ran"] .badge{ border-left:3px solid var(--cyan); font-weight:500; }
@@ -442,7 +431,7 @@
   .project-card.is-open .project-card__expand-icon{ transform:rotate(45deg); }
   .project-card__desc{ font-size:14px; color:var(--muted); margin-bottom:16px; }
   .project-card__impact{ font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:15px; color:var(--amber); }
-  .project-card__impact-label{ display:block; font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--muted); letter-spacing:1px; margin-bottom:4px; }
+  .project-card__impact-label{ display:block; font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--muted); letter-spacing:1px; margin-bottom:4px; }
 
   .project-card__panel{ max-height:0; overflow:hidden; transition:max-height .4s ease, padding .4s ease; padding:0 26px; }
   .project-card.is-open .project-card__panel{ max-height:300px; padding:0 26px 26px; }
@@ -465,7 +454,7 @@
   .cert-card__issuer{ font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--muted); margin-bottom:8px; }
   .cert-card__name{ font-size:16px; font-weight:500; color:var(--text); margin-bottom:14px; }
   .cert-card__year{
-    display:inline-block; font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--amber);
+    display:inline-block; font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--amber);
     border:1px solid rgba(255,140,66,0.4); border-radius:4px; padding:3px 10px;
   }
 
@@ -492,7 +481,7 @@
   .contact__numbers{ display:flex; flex-direction:column; align-items:center; gap:22px; margin-bottom:28px; }
   .contact__number{ display:flex; flex-direction:column; align-items:center; gap:8px; }
   .contact__number-label{
-    font-size:11px; color:var(--muted); letter-spacing:1.5px; text-transform:uppercase;
+    font-size:12px; color:var(--muted); letter-spacing:1.5px; text-transform:uppercase;
   }
   .contact__number-row{
     display:flex; flex-direction:column; align-items:center; gap:10px;
@@ -503,13 +492,13 @@
   .contact__chip{
     display:inline-flex; align-items:center; gap:5px; padding:6px 13px; border-radius:16px;
     border:1px solid var(--border); font-family:'JetBrains Mono',monospace; font-size:12px;
-    color:var(--text); transition:all .2s ease;
+    color:var(--text); transition:color .2s ease, background-color .2s ease, border-color .2s ease, box-shadow .2s ease, transform .2s ease;
   }
   .contact__chip:hover{ border-color:var(--cyan); color:var(--cyan); }
 
   .copy-btn{
     background:none; border:1px solid var(--border); border-radius:4px; color:var(--muted);
-    font-size:11px; padding:3px 6px; line-height:1; transition:all .2s ease;
+    font-size:12px; padding:3px 6px; line-height:1; transition:color .2s ease, background-color .2s ease, border-color .2s ease, box-shadow .2s ease, transform .2s ease;
   }
   .copy-btn:hover{ border-color:var(--cyan); color:var(--cyan); }
   .copy-btn.is-copied{ border-color:var(--amber); color:var(--amber); }
@@ -537,12 +526,33 @@
   footer{ text-align:center; padding:24px 0 40px; }
   .footer-bar{ font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--muted); }
 
+  .skip-link{ position:fixed; left:12px; top:-100px; z-index:300; padding:12px 16px; border-radius:6px; background:var(--surface); color:var(--text); border:1px solid var(--cyan); }
+  .skip-link:focus{ top:12px; }
+  main:focus{ outline:none; }
+  .hero__avail{ max-width:620px; margin:0 auto 14px; font-size:14px; color:var(--text); }
+  .hero__resume{ display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:4px 14px; margin-top:18px; font-size:13px; color:var(--muted); }
+  .hero__resume a{ color:var(--text); text-decoration:underline; text-underline-offset:4px; display:inline-flex; align-items:center; min-height:32px; }
+  .hero__resume a:hover{ color:var(--cyan); }
+  .hero__pause{ margin-top:8px; background:none; border:0; color:var(--muted); font-size:12px; text-decoration:underline; text-underline-offset:4px; min-height:32px; }
+  .hero__pause:hover{ color:var(--cyan); }
+  @media (pointer:coarse){
+    .nav__logo, .case-study-link, .contact__link, .more-card__link, .resume-picker__alt a{ display:inline-flex; align-items:center; min-height:44px; }
+    .contact__chip{ min-height:44px; display:inline-flex; align-items:center; }
+    .hero__hint{ display:none; }
+    .theme-toggle, .cmdk-trigger, .nav__toggle{ min-width:44px; min-height:44px; justify-content:center; }
+    .btn, .filter-pill, .resume-picker__link, .hero__resume a, .hero__pause, .nav__mobile a{ min-height:44px; }
+    .filter-pill, .resume-picker__link, .nav__mobile a{ display:inline-flex; align-items:center; }
+    .nav__mobile a{ display:flex; }
+    .copy-btn{ min-width:44px; min-height:44px; }
+    .badge{ min-height:36px; display:inline-flex; align-items:center; }
+  }
   @media (prefers-reduced-motion: reduce){
     *, *::before, *::after{ animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; }
   }
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 
 <nav class="nav">
   <a href="#" class="nav__logo mono">aashishc.dev</a>
@@ -580,6 +590,7 @@
   <a href="#contact">Contact</a>
 </div>
 
+<main id="main" tabindex="-1">
 <section class="hero" id="hero">
   <div id="three-mount" aria-hidden="true"></div>
   <div class="node-tooltip" id="nodeTooltip"></div>
@@ -589,12 +600,19 @@
     <p class="hero__subtitle">Platform Engineering &amp; Architecture Leader</p>
 
     <p class="hero__ribbon mono"><span class="rb">12+ Years</span><span class="sep">·</span><span class="rb">170+ Repos, One Pipeline</span><span class="sep">·</span><span class="rb">~390 Servers Administered</span></p>
+    <p class="hero__avail">Open to roles in India, Australia (permanent resident, full work rights) and the UK (visa sponsorship required)</p>
     <p class="hero__hint" id="heroHint">click an amber node to explore · drag to rotate (desktop)</p>
 
     <div class="hero__actions">
       <a href="#contact" class="btn btn--primary">Get in touch</a>
       <a href="https://www.linkedin.com/in/aashishchhabra" target="_blank" rel="noopener" class="btn btn--ghost">LinkedIn ↗</a>
     </div>
+    <p class="hero__resume mono">Résumé (PDF):
+      <a data-track="hero-resume-india" href="Aashish-Chhabra-Resume-India.pdf" target="_blank" rel="noopener">India</a>
+      <a data-track="hero-resume-australia" href="Aashish-Chhabra-Resume-Australia.pdf" target="_blank" rel="noopener">Australia</a>
+      <a data-track="hero-resume-uk" href="Aashish-Chhabra-CV-UK.pdf" target="_blank" rel="noopener">UK</a>
+    </p>
+    <button type="button" class="hero__pause mono" id="heroPause" aria-pressed="false">Pause animation</button>
   </div>
 
   <a href="#about" class="scroll-cue" style="position:absolute; bottom:28px; left:50%; transform:translateX(-50%); z-index:2;">
@@ -634,6 +652,7 @@
           <li>Owns the architecture and technical direction of Kafka-as-a-Service, a managed Kafka platform for Airtel B2B Cloud customers</li>
           <li>Contributes to the architecture and packaging of CDE (Converged Data Engine), Airtel's internal Data Mesh platform, as it's turned into a B2B Cloud service — alongside other engineers and managers who own other parts</li>
           <li>Personally designed the central CI/CD framework that connects 170+ repositories to automated build, test, and security-scan pipelines</li>
+          <li>Led the Airflow environments in CDE's internal build, directing the engineer who wrote the Jenkins pipeline and Helm chart; 50+ environments run today, each in its own Kubernetes namespace with its own CloudNativePG operator</li>
           <li>Closes FRDs with product managers and writes the HLD/LLD docs for the services I personally design</li>
         </ul>
       </div>
@@ -676,23 +695,6 @@
     <span class="section-kicker reveal">Ops Console</span>
     <h2 class="section-head reveal">Command Center</h2>
     <p class="section-note reveal">A real shell, not a screenshot. Try <code class="mono" style="color:var(--cyan);">help</code> to see what it can do, or jump straight to <code class="mono" style="color:var(--cyan);">whoami</code>, <code class="mono" style="color:var(--cyan);">stack kafka</code>, <code class="mono" style="color:var(--cyan);">experience xtelify</code>.</p>
-
-    <div class="ops-widget reveal" aria-hidden="true">
-      <div class="ops-tile">
-        <span class="ops-tile__label mono">CLUSTER LOAD</span>
-        <canvas class="ops-tile__spark" id="opsSpark" width="180" height="40"></canvas>
-        <span class="ops-tile__value mono" id="opsLoadValue">—</span>
-      </div>
-      <div class="ops-tile">
-        <span class="ops-tile__label mono">NODES ONLINE</span>
-        <span class="ops-tile__value ops-tile__value--big mono" id="opsNodes">390 / 390</span>
-      </div>
-      <div class="ops-tile">
-        <span class="ops-tile__label mono">CONSOLE UPTIME</span>
-        <span class="ops-tile__value ops-tile__value--big mono" id="opsUptime">00:00:00</span>
-      </div>
-    </div>
-    <p class="ops-widget__caption mono">simulated telemetry, for illustration — not live production data</p>
 
     <div class="terminal reveal" id="terminal">
       <div class="terminal__bar">
@@ -909,10 +911,10 @@
           <div class="project-card__title">CI/CD Framework <span class="project-card__expand-icon">+</span></div>
           <p class="project-card__desc">Marker-file framework connecting repos to shared pipelines</p>
           <span class="project-card__impact-label">IMPACT</span>
-          <div class="project-card__impact">170+ Repos, One Central Pipeline</div>
+          <div class="project-card__impact">170+ Repos · Onboarding 4+ days → ~30 min</div>
         </button>
         <div class="project-card__panel">
-          <p>Personally built a central CI/CD framework: any repository carrying a small marker file is automatically wired into shared, centrally-maintained pipelines — Black Duck, Coverity, and Wiz security scanning included — so tooling changes reach every repo without developers editing anything. The framework is written in Groovy, with a lot of Groovy functions.</p>
+          <p>Personally built a central CI/CD framework: any repository carrying a small marker file is automatically wired into shared, centrally-maintained pipelines — Black Duck, Coverity, and Wiz security scanning included — so tooling changes reach every repo without developers editing anything. The framework is written in Groovy, with pipeline templates and Groovy functions. Onboarding a new project takes about 30 minutes; before the framework, a DevOps engineer needed more than 4 days to clone the pipeline, test it and configure webhooks.</p>
         </div>
       </div>
 
@@ -1102,9 +1104,11 @@
   </div>
 </section>
 
+</main>
+
 <footer>
   <div class="footer-bar mono">© 2026 Aashish Chhabra · aashishc.dev</div>
-  <div class="footer-bar mono" style="margin-top:6px; font-size:11px;">This site counts visits anonymously, with no cookies.</div>
+  <div class="footer-bar mono" style="margin-top:6px; font-size:12px;">This site counts visits anonymously, with no cookies.</div>
 </footer>
 
 <div class="toast mono" id="toast"></div>
@@ -1115,6 +1119,16 @@
 (function(){
   "use strict";
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var heroPaused = false;
+  var heroPauseListeners = [];
+  var heroPauseBtn = document.getElementById('heroPause');
+  if (reduceMotion) heroPauseBtn.hidden = true;
+  heroPauseBtn.addEventListener('click', function(){
+    heroPaused = !heroPaused;
+    heroPauseBtn.textContent = heroPaused ? 'Play animation' : 'Pause animation';
+    heroPauseBtn.setAttribute('aria-pressed', String(heroPaused));
+    heroPauseListeners.forEach(function(fn){ fn(heroPaused); });
+  });
 
   /* ---------- Analytics events (GoatCounter; no cookies) ----------
      Any element with data-track="<name>" is counted as an event on click.
@@ -1214,6 +1228,7 @@
   themeToggle.addEventListener('click', function(){
     var next = currentTheme() === 'light' ? 'dark' : 'light';
     document.documentElement.setAttribute('data-theme', next);
+    document.querySelector('meta[name="theme-color"]').content = next === 'light' ? '#F4F7FB' : '#070D1A';
     try { localStorage.setItem('theme', next); } catch(e){}
     updateThemeButton();
   });
@@ -1365,6 +1380,7 @@
       if (entry.isIntersecting) entry.target.classList.add('visible');
     });
   }, { threshold: 0.12 });
+  document.documentElement.classList.add('reveal-ready');
   document.querySelectorAll('.reveal').forEach(function(el){ revealObserver.observe(el); });
 
   /* ---------- Single JS-positioned tooltip for every [data-note] element ----------
@@ -1501,6 +1517,7 @@
     controls.maxDistance = 46;
     controls.autoRotate = !reduceMotion;
     controls.autoRotateSpeed = 0.5;
+    heroPauseListeners.push(function(p){ controls.autoRotate = !p && !reduceMotion; controls.enableDamping = !p; });
     // Mouse wheel defaults to zoom (dolly) and calls preventDefault() on the
     // page's scroll gesture — disabling zoom makes OrbitControls' wheel
     // handler return before that preventDefault() call, so the mouse wheel
@@ -1680,7 +1697,7 @@
     function animate(){
       requestAnimationFrame(animate);
       var t = clock.getElapsedTime();
-      if (!reduceMotion){
+      if (!reduceMotion && !heroPaused){
         nodes.forEach(function(n){
           if (n.userData.isHero){
             n.scale.setScalar(1 + 0.12 * Math.sin(t * 1.4 + n.userData.phase));
@@ -1719,7 +1736,7 @@
     }
     function draw(){
       ctx.clearRect(0,0,w,h);
-      if (!reduceMotion){
+      if (!reduceMotion && !heroPaused){
         nodes.forEach(function(n){
           n.x += n.vx; n.y += n.vy;
           if (n.x<0||n.x>w) n.vx*=-1;
@@ -1843,6 +1860,8 @@
           'Senior Lead Engineer, Data Techops (DGM) — Dec 2024 – Present',
           '  • Service owner and technical lead of Kafka-as-a-Service, a managed Kafka platform for Airtel B2B Cloud customers',
           '  • Personally built the central CI/CD framework (written in Groovy) connecting 170+ repositories to automated pipelines',
+          '    Onboarding a new project takes about 30 minutes; it took more than 4 days before',
+          '  • From early 2024, led the Airflow environments in CDE\'s internal build, directing the engineer who wrote the Jenkins pipeline and Helm chart; 50+ environments run today',
           '  • Leading the current initiative to deploy and set up GitHub Enterprise Server with GitHub Actions runners as an on-premises DevSecOps platform for the Airtel B2B Cloud team',
           '  • Replaced Prisma Cloud with Wiz for image scanning across 170+ repositories in one central change',
           '  • Contributes to the architecture of CDE (Converged Data Engine), Airtel\'s internal Data Mesh platform, as it\'s packaged for B2B Cloud',
@@ -2090,60 +2109,6 @@
   buildRadar();
 
   /* =========================================================
-     SIMULATED OPS WIDGET (illustrative only, not real telemetry)
-     ========================================================= */
-  (function(){
-    var sparkCanvas = document.getElementById('opsSpark');
-    if (!sparkCanvas) return;
-    var ctx = sparkCanvas.getContext('2d');
-    var loadValueEl = document.getElementById('opsLoadValue');
-    var nodesEl = document.getElementById('opsNodes');
-    var uptimeEl = document.getElementById('opsUptime');
-    var W = sparkCanvas.width, H = sparkCanvas.height;
-    var data = [];
-    for (var i = 0; i < 40; i++) data.push(40 + Math.random() * 20);
-
-    function drawSpark(){
-      ctx.clearRect(0, 0, W, H);
-      ctx.beginPath();
-      var step = W / (data.length - 1);
-      data.forEach(function(v, idx){
-        var x = idx * step, y = H - (v / 100) * H;
-        if (idx === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-      });
-      ctx.strokeStyle = '#00C8F0';
-      ctx.lineWidth = 1.5;
-      ctx.stroke();
-      loadValueEl.textContent = Math.round(data[data.length - 1]) + '% load';
-    }
-    drawSpark();
-
-    if (!reduceMotion){
-      setInterval(function(){
-        var last = data[data.length - 1];
-        var next = Math.max(15, Math.min(85, last + (Math.random() - 0.5) * 14));
-        data.push(next); data.shift();
-        drawSpark();
-      }, 900);
-
-      setInterval(function(){
-        var variants = ['390 / 390', '389 / 390', '390 / 390', '390 / 390'];
-        nodesEl.textContent = variants[Math.floor(Math.random() * variants.length)];
-      }, 4000);
-    }
-
-    var startTime = Date.now();
-    function pad(n){ return n < 10 ? '0' + n : String(n); }
-    function updateUptime(){
-      var elapsed = Math.floor((Date.now() - startTime) / 1000);
-      var hh = Math.floor(elapsed / 3600), mm = Math.floor((elapsed % 3600) / 60), ss = elapsed % 60;
-      uptimeEl.textContent = pad(hh) + ':' + pad(mm) + ':' + pad(ss);
-    }
-    updateUptime();
-    setInterval(updateUptime, 1000);
-  })();
-
-  /* =========================================================
      TIMELINE SCRUBBER
      ========================================================= */
   var milestones = [
@@ -2152,7 +2117,7 @@
     { year:'2018', company:'NCR Corporation, Gurugram', role:'Senior Software Engineer', period:'Jan 2018 – Sep 2019', note:'Built and ran an Enterprise Data Lake on Hortonworks HDP end-to-end — installs, upgrades, Kerberos/Active Directory, Ranger, SQOOP/Hive pipelines, on-call support.', tag:'running a platform solo', metric:null, max:null, metricLabel:null },
     { year:'2019', company:'Bharti Airtel Limited, Gurugram', role:'Senior Software Engineer', period:'Sep 2019 – May 2021', note:'Owned the production Cloudera platform end to end as it grew from ~15 to ~390 servers and ~19 PB of Hadoop data. Planned and carried out the administration side of the CDH 5.8 → CDP 7.1.6 migration and replaced the NameNode server with no business downtime.', tag:'~15 → ~390 servers', metric:390, max:390, metricLabel:'Servers administered (Cloudera platform)' },
     { year:'2021', company:'Bharti Airtel Limited → Xtelify', role:'Lead Engineer', period:'Jun 2021 – Nov 2024', note:'Began handing off Cloudera administration to focus on new ground: engineered a 9-broker Kafka platform carrying ~40 Gbps of combined traffic, set Airtel\'s Elastic monitoring standards, and led the move to OpenShift — handing each off once established.', tag:'standards & handovers', metric:null, max:null, metricLabel:null },
-    { year:'2024', company:'Xtelify Limited, Gurugram', role:'Senior Lead Engineer, Data Techops (DGM)', period:'Dec 2024 — present', note:'Service owner of Kafka-as-a-Service for Airtel B2B Cloud; personally built the central CI/CD framework now connecting 170+ repositories to automated, centrally-secured pipelines; contributes to packaging CDE for B2B Cloud; leading the current initiative to deploy GitHub Enterprise Server with GitHub Actions runners as an on-premises DevSecOps platform for the Airtel B2B Cloud team.', tag:'architecture, products, people', metric:170, max:250, metricLabel:'Repositories on the central CI/CD pipeline' }
+    { year:'2024', company:'Xtelify Limited, Gurugram', role:'Senior Lead Engineer, Data Techops (DGM)', period:'Dec 2024 — present', note:'Service owner of Kafka-as-a-Service for Airtel B2B Cloud; personally built the central CI/CD framework now connecting 170+ repositories to automated, centrally-secured pipelines, cutting project onboarding from more than 4 days to about 30 minutes; from early 2024, led the Airflow environments in CDE\'s internal build, now 50+ environments; contributes to packaging CDE for B2B Cloud; leading the current initiative to deploy GitHub Enterprise Server with GitHub Actions runners as an on-premises DevSecOps platform for the Airtel B2B Cloud team.', tag:'architecture, products, people', metric:170, max:250, metricLabel:'Repositories on the central CI/CD pipeline' }
   ];
 
   var scrubRange = document.getElementById('scrubRange');

@@ -4,6 +4,7 @@
    of being copy-pasted into every page's inline <style> block. */
 
 :root{
+  color-scheme:dark;
   --bg:#070D1A;
   --surface:#0E1A2E;
   --border:#1A2F4A;
@@ -16,6 +17,7 @@
   --term-muted:#6B8FA8;
 }
 :root[data-theme="light"]{
+  color-scheme:light;
   --bg:#F4F7FB;
   --surface:#FFFFFF;
   --border:#D8E3EF;
