@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aashish Chhabra: Platform Engineering &amp; Architecture Leader</title>
+<meta name="claude:search" content="A preview of a redesigned portfolio website with a CI/CD pipeline hero, case studies, career history, skills and contact details. Light and dark themes.">
+<meta name="description" content="Aashish Chhabra, platform engineering and architecture leader with 12+ years of experience, from application development to owning platform products for Airtel B2B Cloud.">
+<meta name="theme-color" content="#F5F7F9">
+<link rel="canonical" href="https://aashishc.dev/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aashishc.dev/">
+<meta property="og:site_name" content="aashishc.dev">
+<meta property="og:title" content="Aashish Chhabra: Platform Engineering &amp; Architecture Leader">
+<meta property="og:description" content="Platform engineering and architecture leader with 12+ years of experience. Owns Kafka-as-a-Service, built a CI/CD framework spanning 170+ repos. Career, projects and résumés for India, Australia and the UK.">
+<meta property="og:image" content="https://aashishc.dev/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Aashish Chhabra: Platform Engineering & Architecture Leader">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Aashish Chhabra: Platform Engineering &amp; Architecture Leader">
+<meta name="twitter:description" content="Platform engineering and architecture leader with 12+ years of experience. Career, projects and résumés for India, Australia and the UK.">
+<meta name="twitter:image" content="https://aashishc.dev/og-image.png">
+<link rel="icon" href="https://aashishc.dev/favicon.ico"><link rel="apple-touch-icon" href="https://aashishc.dev/favicon-180.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Aashish Chhabra", "url": "https://aashishc.dev/", "jobTitle": "Senior Lead Engineer", "worksFor": {"@type": "Organization", "name": "Xtelify Limited"}, "address": {"@type": "PostalAddress", "addressLocality": "Noida", "addressRegion": "Uttar Pradesh", "addressCountry": "IN"}, "sameAs": ["https://www.linkedin.com/in/aashishchhabra", "https://blog.aashishc.dev/"]}</script>
+<script>(function(){var r=document.documentElement,t;try{t=localStorage.getItem('theme')}catch(e){}t=t||r.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');r.setAttribute('data-theme',t);var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==='light'?'#F5F7F9':'#0E161E';})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<style>
+.wrap{ max-width:1060px; margin:0 auto; padding:0 20px; }
+.skip{ position:fixed; left:12px; top:-100px; z-index:50; background:var(--card); border:1px solid var(--blue); border-radius:8px; padding:12px 16px; }
+.skip:focus{ top:12px; }
+main:focus{ outline:none; }
+.top{ border-bottom:1px solid var(--line); }
+.top .wrap{ display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px 24px; padding-top:14px; padding-bottom:14px; }
+.who{ text-decoration:none; color:var(--ink); }
+.who b{ display:block; font:700 19px var(--display); } .who span{ font-size:14px; color:var(--soft); }
+nav{ display:flex; flex-wrap:wrap; align-items:center; gap:4px 18px; font-size:15px; }
+nav a{ color:var(--ink); text-decoration:none; min-height:44px; display:inline-flex; align-items:center; }
+nav a:hover{ color:var(--blue); text-decoration:underline; }
+.tool{ min-height:36px; padding:0 12px; font:500 14px var(--body); color:var(--soft); background:none; border:1px solid var(--line); border-radius:8px; cursor:pointer; }
+.tool:hover,.copy:hover{ color:var(--blue); border-color:var(--blue); }
+nav a.btn,.btn{ background:var(--blue); color:var(--on-blue); border-radius:8px; padding:0 18px; font-weight:600; }
+nav a.btn:hover{ color:var(--on-blue); filter:brightness(1.1); }
+section{ padding-top:64px; scroll-margin-top:12px; }
+.hero{ padding-top:0; }
+h1{ font:700 clamp(30px,5vw,54px)/1.08 var(--display); letter-spacing:-.015em; max-width:24ch; margin:40px 0 16px; }
+h2{ font-size:clamp(26px,3.4vw,32px); margin-bottom:16px; }
+h3{ font:600 17px var(--body); margin-bottom:6px; }
+.lede{ max-width:62ch; color:var(--soft); font-size:18px; margin-bottom:8px; }
+.open,.cvline{ max-width:70ch; font-size:14px; color:var(--soft); }
+.cvline{ margin-top:8px; display:flex; flex-wrap:wrap; gap:0 14px; align-items:center; }
+.cvline a{ display:inline-flex; align-items:center; min-height:32px; }
+.demo{ margin-top:28px; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px; }
+.bar{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; align-items:center; }
+.switch{ display:inline-flex; border:1px solid var(--line); border-radius:9px; padding:3px; }
+.switch button{ font:500 14px var(--body); min-height:40px; padding:0 14px; border:0; border-radius:6px; background:transparent; color:var(--soft); cursor:pointer; }
+.switch button:hover{ color:var(--ink); }
+.switch button[aria-pressed="true"]{ background:var(--ink); color:var(--page); }
+.time{ font:700 26px var(--display); font-variant-numeric:tabular-nums; }
+.time small{ font:400 14px var(--body); color:var(--soft); margin-left:8px; }
+#stages{ list-style:none; margin:20px 0 0; padding:0; display:grid; grid-template-columns:repeat(4,1fr); gap:28px; }
+#stages li{ position:relative; border:1.5px solid var(--line); border-radius:10px; padding:14px; }
+#stages li+li::before{ content:""; position:absolute; left:-30px; top:50%; width:28px; height:2px; background:var(--line); }
+#stages b{ display:block; } #stages span{ display:block; font-size:14px; color:var(--soft); }
+#stages em{ display:block; font:500 13px var(--mono); margin-top:8px; color:var(--soft); }
+#stages li.run{ border-color:var(--amber); } #stages li.run em{ color:var(--amber); }
+#stages li.done{ border-color:var(--green); } #stages li.done em{ color:var(--green); }
+#stages li.done+li::before{ background:var(--green); }
+.note{ font-size:13px; color:var(--soft); margin-top:14px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; }
+.textbtn{ font:500 13px var(--body); background:none; border:0; color:var(--blue); text-decoration:underline; min-height:32px; cursor:pointer; }
+.case{ display:grid; grid-template-columns:230px 1fr; gap:6px 28px; padding:22px 0; border-bottom:1px solid var(--line); }
+.case>strong{ font:700 24px var(--display); font-variant-numeric:tabular-nums; }
+.case p{ color:var(--soft); max-width:70ch; }
+.more{ display:inline-flex; align-items:center; min-height:44px; }
+.subhead{ margin-top:32px; }
+.row{ border-bottom:1px solid var(--line); }
+summary{ cursor:pointer; min-height:44px; padding:12px 0; }
+summary:hover{ color:var(--blue); }
+.row summary>span{ display:inline-flex; flex-wrap:wrap; gap:2px 16px; } .row summary span span{ color:var(--soft); }
+.row p{ color:var(--soft); max-width:72ch; padding-bottom:12px; }
+.career{ list-style:none; margin:0; padding:0; }
+.career>li{ display:grid; grid-template-columns:230px 1fr; gap:4px 28px; padding:20px 0; border-bottom:1px solid var(--line); }
+.when{ font:600 15px var(--display); font-variant-numeric:tabular-nums; }
+.org{ color:var(--soft); font-size:14px; margin-bottom:8px; }
+.career p,.career ul{ max-width:72ch; } .career ul{ margin:0; padding-left:18px; }
+.two{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px 40px; }
+.two p{ color:var(--soft); }
+.intro{ color:var(--soft); max-width:70ch; margin-bottom:18px; }
+.intro b{ color:var(--ink); }
+.group{ margin-bottom:20px; } .sub{ font-size:14px; color:var(--soft); margin-bottom:8px; }
+.chips{ display:flex; flex-wrap:wrap; gap:8px; }
+.chip{ font:500 14px var(--body); color:var(--ink); background:var(--card); border:1px solid var(--line); border-radius:6px; padding:5px 10px; }
+button.chip{ cursor:pointer; text-decoration:underline dotted; text-underline-offset:4px; }
+button.chip:hover,button.chip[aria-pressed="true"]{ border-color:var(--blue); color:var(--blue); }
+.chipnote{ font-size:14px; margin-top:8px; } .chipnote:empty{ display:none; }
+.all>summary{ color:var(--blue); margin-bottom:8px; }
+.plain{ list-style:none; margin:0; padding:0; } .plain li{ padding:6px 0; } .plain li b{ display:block; font-weight:600; }
+.plain li span{ display:block; color:var(--soft); font-size:14px; max-width:60ch; }
+.certs{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin-bottom:28px; }
+.certs li{ border-top:2px solid var(--ink); padding-top:10px; }
+.line{ margin-bottom:8px; overflow-wrap:anywhere; }
+.copy{ font:500 13px var(--body); color:var(--soft); background:none; border:1px solid var(--line); border-radius:6px; min-height:32px; padding:0 10px; cursor:pointer; }
+.phone{ margin-top:12px; } .num{ font-variant-numeric:tabular-nums; color:var(--ink); }
+.links{ display:flex; flex-wrap:wrap; gap:0 18px; align-items:center; }
+.links a{ display:inline-flex; align-items:center; min-height:44px; } .links span{ color:var(--soft); min-width:44px; }
+.resume{ margin:28px 0 20px; scroll-margin-top:12px; }
+.console{ margin-top:56px; border-top:1px solid var(--line); }
+.console code,.terminal{ font-family:var(--mono); }
+.terminal{ background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px; font-size:13px; }
+.term-body{ max-height:320px; overflow:auto; }
+.term-line{ white-space:pre-wrap; overflow-wrap:anywhere; } .term-line.cmd{ color:var(--blue); } .term-line.cmd::before{ content:"$ "; } .term-line.muted{ color:var(--soft); } .term-line.amber{ color:var(--amber); }
+.term-form{ display:flex; gap:8px; align-items:center; border-top:1px solid var(--line); margin-top:8px; }
+.term-form input{ flex:1; min-width:0; min-height:44px; background:none; border:0; color:var(--ink); font:500 16px var(--mono); }
+footer.wrap{ padding-top:40px; padding-bottom:48px; font-size:13px; color:var(--soft); }
+dialog{ width:min(420px,calc(100vw - 32px)); border:1px solid var(--line); border-radius:12px; background:var(--card); color:var(--ink); padding:12px; overscroll-behavior:contain; }
+dialog::backdrop{ background:rgba(6,12,20,.55); }
+dialog input{ width:100%; min-height:44px; font:16px var(--body); background:var(--page); color:var(--ink); border:1px solid var(--line); border-radius:8px; padding:0 12px; }
+dialog ul{ list-style:none; margin:8px 0 0; padding:0; }
+dialog li button{ width:100%; text-align:left; min-height:44px; padding:0 12px; font:500 15px var(--body); background:none; border:0; border-radius:8px; color:var(--ink); cursor:pointer; }
+dialog li button:hover,dialog li button:focus-visible{ background:var(--page); color:var(--blue); }
+@media (max-width:760px){
+  h1{ margin-top:28px; }
+  #stages{ grid-template-columns:1fr; gap:18px; }
+  #stages li+li::before{ left:24px; top:-20px; width:2px; height:18px; }
+  .case,.career>li,.two,.certs{ grid-template-columns:minmax(0,1fr); }
+}
+@media (pointer:coarse){ .tool,.copy,.chip,.textbtn,.cvline a,.switch button{ min-height:44px; min-width:44px; } .who{ min-height:44px; } }
+@media (prefers-reduced-motion:reduce){ .textbtn{ display:none; } }
+
+@media (max-width:620px){ nav .jump{ display:none; } }
+.row summary>span{ display:inline; } .row summary b{ margin-right:16px; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="who" href="#main"><b>Aashish Chhabra</b><span>Platform Engineering &amp; Architecture Leader</span></a>
+  <nav aria-label="Main">
+    <a class="jump" href="#work">Work</a><a class="jump" href="#career">Career</a><a class="jump" href="#skills">Skills</a><a class="jump" href="#resume">Résumé</a>
+    <button type="button" class="tool" id="openPalette" aria-haspopup="dialog">Search</button>
+    <button type="button" class="tool" id="themeToggle">Dark</button>
+    <a class="btn" href="#contact">Get in touch</a>
+  </nav>
+</div></header>
+<main id="main" class="wrap" tabindex="-1">
+  <section class="hero" aria-label="Introduction">
+    <h1>Pipeline onboarding took more than 4&nbsp;days. Now it takes about 30&nbsp;minutes.</h1>
+    <p class="lede">I built the central CI/CD framework behind that change. It connects 170+ repositories to shared build, test and security-scan pipelines.</p>
+    <p class="open">Open to senior engineering and leadership roles in India, Australia (permanent resident, full work rights) and the UK (visa sponsorship required). Based in Noida, India.</p>
+    <p class="cvline">Résumé (PDF): <a data-track="hero-resume-india" href="https://aashishc.dev/Aashish-Chhabra-Resume-India.pdf" target="_blank" rel="noopener">India</a><a data-track="hero-resume-australia" href="https://aashishc.dev/Aashish-Chhabra-Resume-Australia.pdf" target="_blank" rel="noopener">Australia</a><a data-track="hero-resume-uk" href="https://aashishc.dev/Aashish-Chhabra-CV-UK.pdf" target="_blank" rel="noopener">United Kingdom</a></p>
+    <div class="demo">
+      <div class="bar">
+        <div class="switch" role="group" aria-label="Compare">
+          <button type="button" id="before" aria-pressed="false">Before the framework</button>
+          <button type="button" id="after" aria-pressed="true">With the framework</button>
+        </div>
+        <p class="time" id="time" aria-live="polite">~30 min<small>to onboard a project</small></p>
+      </div>
+      <ol id="stages">
+        <li class="done"><b>Add a marker file</b><span>A small file goes into the repository</span><em>Wired in</em></li>
+        <li class="done"><b>Build</b><span>Shared, centrally maintained pipeline</span><em>Passed</em></li>
+        <li class="done"><b>Test</b><span>Comes with the same pipeline</span><em>Passed</em></li>
+        <li class="done"><b>Security scan</b><span>Black Duck, Coverity and Wiz</span><em>Passed</em></li>
+      </ol>
+      <p class="note"><span>An illustration of the flow, not a live pipeline.</span><button type="button" class="textbtn" id="replay">Run it again</button></p>
+    </div>
+  </section>
+
+  <section id="work"><h2>Selected work</h2>
+    <article class="case"><strong>170+ repos</strong><div><h3>CI/CD Framework</h3><p>Any repository with a small marker file is wired into shared, centrally maintained pipelines, including Black Duck, Coverity and Wiz security scanning. Tooling changes reach every repository without developers editing anything. I built the framework in Groovy, with pipeline templates and Groovy functions.</p></div></article><article class="case"><strong>Multi-tenant</strong><div><h3>Kafka-as-a-Service</h3><p>I’m the service owner and technical lead of this managed Kafka platform for Airtel B2B Cloud customers. I cover architecture, technology choices, pull-request reviews, security analysis and service readiness. It’s built on React, Java Spring Boot, Temporal, PostgreSQL, Redis and Argo CD.</p><a class="more" href="case-study-kaas.html">Read the case study</a></div></article><article class="case"><strong>15 → 390 servers</strong><div><h3>Cloudera Scale-Up</h3><p>I owned the production platform end to end as it grew from ~15 to ~390 servers and ~19 PB of Hadoop data. I installed, configured, upgraded and scaled it, resolved operating-system and network faults, ran disaster recovery and carried out the administration side of the CDH to CDP migration. I began sharing ownership once it was stable, around mid-2021.</p></div></article>
+    <h3 class="subhead">More work</h3>
+    <details class="row"><summary><span><b>Kafka Platform</b><span>9 Brokers · ~40 Gbps · Dual Auth · Cruise Control</span></span></summary><p>Engineered and ran a Kafka platform for Airtel: 9 dedicated bare-metal brokers carrying ~40 Gbps of combined streaming traffic from across India, dual Kerberos/SCRAM authentication, Cruise Control for rebalancing, and real-time observability via Grafana, Kafka UI, and Telegram alerting.</p><a class="more" href="case-study-kafka.html">Read the case study</a></details><details class="row"><summary><span><b>Security Tooling Cutover</b><span>170+ Repos · Prisma Cloud → Wiz</span></span></summary><p>Replaced Prisma Cloud with Wiz for image scanning across 170+ repositories in a single central change (Oct 2026), made possible by the central CI/CD framework, so no developer had to touch their own pipeline.</p></details><details class="row"><summary><span><b>CDH → CDP Migration</b><span>CDH 5.8 → CDP 7.1.6</span></span></summary><p>Planned and carried out the administration side of the CDH 5.8 → CDP 7.1.6 upgrade, while developer teams migrated their ETL jobs. Separately, replaced the Cloudera NameNode server with no business downtime.</p></details><details class="row"><summary><span><b>Container Migration</b><span>Docker Swarm → OpenShift OCP</span></span></summary><p>Led and contributed to moving in-house applications and microservices off Docker Swarm and onto OpenShift Container Platform, standardising CI/CD and automation for the team along the way.</p></details><details class="row"><summary><span><b>Full-Stack Observability</b><span>ELK + APM + Fleet + Synthetics</span></span></summary><p>Set the standards for and drove adoption of a complete Elastic Stack: centralised logging, APM tracing, Fleet-managed agents, and Synthetics, then moved on to other work once it was established.</p></details>
+  </section>
+
+  <section id="career"><h2>Career</h2><ol class="career"><li><div class="when">Dec 2024 – present</div><div><h3>Senior Lead Engineer, Data Techops (DGM)</h3><p class="org">Xtelify Limited, Gurugram</p><ul><li>Service owner of Kafka-as-a-Service for Airtel B2B Cloud</li><li>Personally built the central CI/CD framework, now connecting 170+ repositories to automated, centrally-secured pipelines, cutting project onboarding from more than 4 days to about 30 minutes</li><li>From early 2024, led the Airflow environments in CDE’s internal build, now 50+ environments</li><li>Contributes to packaging CDE for B2B Cloud</li><li>Leading the current initiative to deploy GitHub Enterprise Server with GitHub Actions runners as an on-premises DevSecOps platform for the Airtel B2B Cloud team</li></ul></div></li><li><div class="when">Jun 2021 – Nov 2024</div><div><h3>Lead Engineer</h3><p class="org">Bharti Airtel Limited → Xtelify</p><p>Began handing off Cloudera administration to focus on new ground: I engineered a 9-broker Kafka platform carrying ~40 Gbps of combined traffic, set Airtel’s Elastic monitoring standards, and led the move to OpenShift, handing each off once established.</p></div></li><li><div class="when">Sep 2019 – May 2021</div><div><h3>Senior Software Engineer</h3><p class="org">Bharti Airtel Limited, Gurugram</p><p>Owned the production Cloudera platform end to end as it grew from ~15 to ~390 servers and ~19 PB of Hadoop data. Planned and carried out the administration side of the CDH 5.8 → CDP 7.1.6 migration and replaced the NameNode server with no business downtime.</p></div></li><li><div class="when">Jan 2018 – Sep 2019</div><div><h3>Senior Software Engineer</h3><p class="org">NCR Corporation, Gurugram</p><p>Built and ran an Enterprise Data Lake on Hortonworks HDP end-to-end: installs, upgrades, Kerberos/Active Directory, Ranger, SQOOP/Hive pipelines, on-call support.</p></div></li><li><div class="when">2016 – Dec 2017</div><div><h3>Discovering data at scale</h3><p class="org">Tech Mahindra Ltd., Pune</p><p>Joined the pilot moving quotations data into Hadoop, then the follow-on AT&amp;T Quotations Warehouse System, planning clusters, building SQOOP/Hive/Oozie pipelines. Earned the Hortonworks HDP Certified Developer certificate in 2017.</p></div></li><li><div class="when">Jun 2014 – 2016</div><div><h3>Software Engineer</h3><p class="org">Tech Mahindra Ltd., Pune</p><p>Built Java/JSP screens, SQL logic, and reports for an AT&amp;T quotations system, learning how a business application really fits together, from the user’s screen to the database.</p></div></li></ol></section>
+
+  <section id="how"><h2>How I work</h2><div class="two"><div><h3>Architecture</h3><p>I own the architecture and technical direction of Kafka-as-a-Service, and I designed the central CI/CD framework. I contribute to the architecture and packaging of CDE (Converged Data Engine), Airtel's internal Data Mesh platform, as it becomes a B2B Cloud service, alongside engineers and managers who own other parts. For the services I design, I close FRDs with product managers and write the HLD and LLD documents.</p></div><div><h3>Leading people</h3><p>I provide line and functional leadership across Development and DevOps: technical direction, hiring and performance reviews. I set CI/CD and security-pipeline direction with the engineers who build and maintain it, lead the team building Kafka-as-a-Service, and mentor engineers on peer teams. I completed the Management Development Programme at IIM Indore in 2024.</p></div><div><h3>Hands on</h3><p>I still do the solutioning and design work myself. I pair with developers, using Claude Code, Copilot and Cursor, to fix issues, close gaps between code and FRDs, and review pull requests. I also keep enhancing the CI/CD framework.</p></div><div><h3>Working with AI</h3><p>I use Claude Code daily for pull-request review, security and bug analysis, and checking that frontend and backend agree, mainly on the Kafka-as-a-Service provisioner. I research design options with AI assistants before committing to an architecture. I lead the introduction of these ways of working across Development and DevOps; adoption varies by person, and I stay accountable for every decision.</p></div></div></section>
+
+  <section id="skills"><h2>Skills</h2>
+    <p class="intro">Grouped by how deeply I’ve worked with them. Select a dotted item to see the context.</p>
+    <div class="group"><h3>Ran day to day</h3><p class="sub">Platforms I administered or operated on in production and answered for.</p><div class="chips"><button type="button" class="chip has-note" data-note="Owned end to end as it grew from ~15 to ~390 servers and ~19 PB of Hadoop data" aria-pressed="false" translate="no">Cloudera CDH/CDP</button><button type="button" class="chip has-note" data-note="Built and ran the Enterprise Data Lake at NCR" aria-pressed="false" translate="no">Hortonworks HDP</button><button type="button" class="chip has-note" data-note="9 brokers, ~40 Gbps combined traffic, kernel-tuned bare metal" aria-pressed="false" translate="no">Apache Kafka</button><button type="button" class="chip has-note" data-note="Cluster resource management" aria-pressed="false" translate="no">YARN</button><button type="button" class="chip has-note" data-note="Coordination for Kafka & Hadoop" aria-pressed="false" translate="no">Zookeeper</button><button type="button" class="chip has-note" data-note="Sign-in and fine-grained access control for Hadoop clusters" aria-pressed="false" translate="no">Kerberos &amp; Ranger</button><button type="button" class="chip has-note" data-note="Pipelines across every platform" aria-pressed="false" translate="no">Jenkins</button><button type="button" class="chip has-note" data-note="Kafka health dashboards" aria-pressed="false" translate="no">Grafana</button><button type="button" class="chip has-note" data-note="Topics and permissions for the Kafka platform" aria-pressed="false" translate="no">Kafka UI</button><button type="button" class="chip has-note" data-note="Helm deployments, production troubleshooting of container workloads, security-context hardening; led and contributed to the move from Docker Swarm" aria-pressed="false" translate="no">OpenShift (OCP)</button><button type="button" class="chip has-note" data-note="Deploying, running and troubleshooting container workloads" aria-pressed="false" translate="no">Kubernetes</button><button type="button" class="chip has-note" data-note="Building and running containerised applications" aria-pressed="false" translate="no">Docker</button><button type="button" class="chip has-note" data-note="Chart deployments on OpenShift and Kubernetes; packaging for Kafka-as-a-Service" aria-pressed="false" translate="no">Helm</button><button type="button" class="chip has-note" data-note="Writing DAGs to schedule housekeeping jobs" aria-pressed="false" translate="no">Apache Airflow</button><span class="chip" translate="no">RHEL/CentOS 7–8</span><button type="button" class="chip has-note" data-note="Network buffers, interrupt handling and file-handle limits for Kafka brokers" aria-pressed="false" translate="no">Kernel Tuning</button><span class="chip" translate="no">Systemd</span></div><p class="chipnote" aria-live="polite"></p></div><div class="group"><h3>Built myself</h3><p class="sub">Things I wrote personally, not just operated.</p><div class="chips"><button type="button" class="chip has-note" data-note="Marker-file driven: any repo is auto-wired into shared pipelines, 170+ repositories" aria-pressed="false" translate="no">Central CI/CD Framework</button><button type="button" class="chip has-note" data-note="The CI/CD framework is written in Groovy, with a lot of Groovy functions" aria-pressed="false" translate="no">Groovy</button><button type="button" class="chip has-note" data-note="Automation and cluster reporting" aria-pressed="false" translate="no">Python automation</button><button type="button" class="chip has-note" data-note="Automated deployment & housekeeping" aria-pressed="false" translate="no">Ansible automation</button><button type="button" class="chip has-note" data-note="Python + Ansible scripts that create Kafka clusters" aria-pressed="false" translate="no">Kafka cluster provisioning</button><button type="button" class="chip has-note" data-note="User onboarding, housekeeping and Hive table repair" aria-pressed="false" translate="no">Shell Scripting</button></div><p class="chipnote" aria-live="polite"></p></div>
+    <details class="all"><summary>Show the rest: design, current initiative, team tooling and more</summary><div class="group"><h3>Design &amp; own</h3><p class="sub">The Kafka-as-a-Service stack: I own the architecture and technology choices; the team builds it with me.</p><div class="chips"><button type="button" class="chip has-note" data-note="Web front end" aria-pressed="false" translate="no">React</button><button type="button" class="chip has-note" data-note="Contract-first API validation service" aria-pressed="false" translate="no">Smithy</button><button type="button" class="chip has-note" data-note="Provisioner service" aria-pressed="false" translate="no">Java Spring Boot</button><button type="button" class="chip has-note" data-note="Long-running provisioning workflows" aria-pressed="false" translate="no">Temporal</button><button type="button" class="chip has-note" data-note="Tenant and provisioning data" aria-pressed="false" translate="no">PostgreSQL</button><button type="button" class="chip has-note" data-note="Caching & rate limits" aria-pressed="false" translate="no">Redis</button><button type="button" class="chip has-note" data-note="Service and cluster metrics" aria-pressed="false" translate="no">Prometheus</button><button type="button" class="chip has-note" data-note="Implemented for Kafka-as-a-Service observability" aria-pressed="false" translate="no">OpenTelemetry</button><button type="button" class="chip has-note" data-note="Deployment" aria-pressed="false" translate="no">Argo CD</button><button type="button" class="chip has-note" data-note="Contributing to packaging platforms and services for B2B customers" aria-pressed="false" translate="no">Airtel B2B Cloud</button></div><p class="chipnote" aria-live="polite"></p></div><div class="group"><h3>Leading now</h3><p class="sub">An initiative in progress, not yet handed on.</p><div class="chips"><button type="button" class="chip has-note" data-note="Deploying and setting it up as an on-premises DevSecOps platform for the Airtel B2B Cloud team" aria-pressed="false" translate="no">GitHub Enterprise Server</button><button type="button" class="chip has-note" data-note="Runners for the on-premises GitHub Enterprise Server platform" aria-pressed="false" translate="no">GitHub Actions</button></div><p class="chipnote" aria-live="polite"></p></div><div class="group"><h3>Set up for teams</h3><p class="sub">Standards and tools I established, drove adoption of, then handed on.</p><div class="chips"><button type="button" class="chip has-note" data-note="Set Airtel's central logging and monitoring standards" aria-pressed="false" translate="no">Elastic Stack (ELK)</button><button type="button" class="chip has-note" data-note="Application tracing" aria-pressed="false" translate="no">Elasticsearch APM</button><button type="button" class="chip has-note" data-note="Centrally managed agents on VMs, bare metal and Kubernetes" aria-pressed="false" translate="no">Fleet</button><button type="button" class="chip has-note" data-note="Health-check monitoring" aria-pressed="false" translate="no">Synthetics</button><button type="button" class="chip has-note" data-note="Runs Spark jobs on Kubernetes" aria-pressed="false" translate="no">Spark Operator</button><button type="button" class="chip has-note" data-note="On Kubernetes with Kerberos sign-in" aria-pressed="false" translate="no">Trino</button><button type="button" class="chip has-note" data-note="Notebooks for developers, with LDAP sign-in" aria-pressed="false" translate="no">JupyterHub</button><button type="button" class="chip has-note" data-note="Software-composition scanning in the pipelines" aria-pressed="false" translate="no">Black Duck</button><button type="button" class="chip has-note" data-note="Static analysis in the pipelines" aria-pressed="false" translate="no">Coverity</button><button type="button" class="chip has-note" data-note="Replaced Prisma Cloud, Oct 2026, across 170+ repos" aria-pressed="false" translate="no">Wiz</button></div><p class="chipnote" aria-live="polite"></p></div><div class="group"><h3>Used</h3><p class="sub">Working tools across twelve years.</p><div class="chips"><button type="button" class="chip has-note" data-note="Early career application work; now reviewing the Kafka-as-a-Service provisioner" aria-pressed="false" translate="no">Java</button><button type="button" class="chip has-note" data-note="Cluster job reporting" aria-pressed="false" translate="no">Pandas</button><button type="button" class="chip has-note" data-note="Stored procedures, reports and change scripts" aria-pressed="false" translate="no">SQL</button><span class="chip" translate="no">MySQL</span><span class="chip" translate="no">SQL Server</span><button type="button" class="chip has-note" data-note="Transformations across Hadoop layers" aria-pressed="false" translate="no">Apache Hive</button><button type="button" class="chip has-note" data-note="Relational databases → Hadoop ingestion" aria-pressed="false" translate="no">SQOOP</button><button type="button" class="chip has-note" data-note="Scheduled chains of data jobs" aria-pressed="false" translate="no">Oozie</button><span class="chip" translate="no">Docker Swarm</span><button type="button" class="chip has-note" data-note="Bulk ops across production clusters" aria-pressed="false" translate="no">Cluster Shell</button><span class="chip" translate="no">RPM/TAR Packaging</span><button type="button" class="chip has-note" data-note="Fixing findings from the security team's scan reports: removing or upgrading vulnerable libraries" aria-pressed="false" translate="no">VAPT remediation</button><span class="chip" translate="no">Linux VM hardening</span><button type="button" class="chip has-note" data-note="Removing vulnerabilities and exposed secrets in environment variables in Kubernetes deployments" aria-pressed="false" translate="no">Container compliance</button><button type="button" class="chip has-note" data-note="Credential storage; Vault Agent Injector on Kubernetes" aria-pressed="false" translate="no">HashiCorp Vault</button></div><p class="chipnote" aria-live="polite"></p></div><div class="group"><h3>Familiar with</h3><p class="sub">Certified or exposed to, not run in depth.</p><div class="chips"><button type="button" class="chip has-note" data-note="AZ-900 certified" aria-pressed="false" translate="no">Microsoft Azure</button><button type="button" class="chip has-note" data-note="As a data source for Hadoop ingestion" aria-pressed="false" translate="no">Oracle</button></div><p class="chipnote" aria-live="polite"></p></div></details>
+  </section>
+
+  <section id="credentials"><h2>Certifications and awards</h2>
+    <ul class="plain certs"><li><b>Management Development Programme</b><span>IIM Indore, 2024</span><span class="small">Came about 9 months into leading my first team: a leadership-development investment, not where the transition started.</span></li><li><b>Azure Fundamentals (AZ-900)</b><span>Microsoft, 2024</span></li><li><b>HDP Certified Developer</b><span>Hortonworks, 2017</span></li></ul>
+    <div class="two"><div><h3>Airtel / Xtelify</h3><ul class="plain"><li><b>Employee of the Month</b></li><li><b>Eureka Award</b></li><li><b>Best Team Award</b></li></ul></div><div><h3>Tech Mahindra</h3><ul class="plain"><li><b>ACE Award (consistent excellence)</b><span class="small">Consistently excelling and outstanding performance over a 2-year span.</span></li><li><b>Bravo Award (two quarters)</b><span class="small">Given quarterly among a team of 25. Received it twice.</span></li><li><b>Highest Learner Award</b><span class="small">Outstanding performance learning new technologies, fastest rate on the team.</span></li><li><b>Pat on the Back Award</b><span class="small">For displaying &quot;Pursuit of Excellence&quot; and excelling consistently.</span></li><li><b>Best Team Award (two alternate quarters)</b><span class="small">Across many teams in the Business Unit, for two alternate quarters.</span></li></ul></div></div>
+  </section>
+
+  <section id="contact"><h2>Let’s build something reliable.</h2>
+    <p class="intro"><b>Australia:</b> Permanent Resident, full work rights, no sponsorship needed. <b>UK:</b> Skilled Worker visa sponsorship required.</p>
+    <p class="line"><a data-track="contact-email" href="mailto:chhabra.aashish23@gmail.com">chhabra.aashish23@gmail.com</a> <button type="button" class="copy" data-track="copy-email" data-copy="chhabra.aashish23@gmail.com">Copy</button></p>
+    <p class="line"><a data-track="contact-linkedin" href="https://www.linkedin.com/in/aashishchhabra" target="_blank" rel="noopener">linkedin.com/in/aashishchhabra</a> <button type="button" class="copy" data-track="copy-linkedin" data-copy="linkedin.com/in/aashishchhabra">Copy</button></p>
+    <div class="two"><div class="phone"><h3>India</h3><p><span class="num">+91 78755 70666</span> <button type="button" class="copy" data-track="copy-phone-india" data-copy="+91 78755 70666">Copy</button></p>
+<p class="links"><a data-track="contact-call-india" href="tel:+917875570666">Call</a><a data-track="contact-sms-india" href="sms:+917875570666">SMS</a><a data-track="contact-whatsapp-india" href="https://wa.me/917875570666?text=Hi%20Aashish%2C%20I%20came%20across%20your%20portfolio%20and%20would%20like%20to%20connect." target="_blank" rel="noopener">WhatsApp</a></p></div><div class="phone"><h3>Australia</h3><p><span class="num">+61 481 146 605</span> <button type="button" class="copy" data-track="copy-phone-australia" data-copy="+61 481 146 605">Copy</button></p>
+<p class="links"><a data-track="contact-call-australia" href="tel:+61481146605">Call</a><a data-track="contact-sms-australia" href="sms:+61481146605">SMS</a><a data-track="contact-whatsapp-australia" href="https://wa.me/61481146605?text=Hi%20Aashish%2C%20I%20came%20across%20your%20portfolio%20and%20would%20like%20to%20connect." target="_blank" rel="noopener">WhatsApp</a></p></div></div>
+    <div id="resume" class="resume">
+      <h3>Résumé by country</h3>
+      <p class="links"><span>PDF</span><a data-track="resume-pdf-india" href="https://aashishc.dev/Aashish-Chhabra-Resume-India.pdf" target="_blank" rel="noopener">India</a><a data-track="resume-pdf-australia" href="https://aashishc.dev/Aashish-Chhabra-Resume-Australia.pdf" target="_blank" rel="noopener">Australia</a><a data-track="resume-pdf-uk" href="https://aashishc.dev/Aashish-Chhabra-CV-UK.pdf" target="_blank" rel="noopener">United Kingdom</a></p>
+      <p class="links"><span>Word</span><a data-track="resume-docx-india" href="https://aashishc.dev/Aashish-Chhabra-Resume-India.docx" download>India</a><a data-track="resume-docx-australia" href="https://aashishc.dev/Aashish-Chhabra-Resume-Australia.docx" download>Australia</a><a data-track="resume-docx-uk" href="https://aashishc.dev/Aashish-Chhabra-CV-UK.docx" download>United Kingdom</a></p>
+    </div>
+    <p class="line">I write at <a data-track="blog-link" href="https://blog.aashishc.dev" target="_blank" rel="noopener">blog.aashishc.dev</a>. Video walkthroughs are coming soon.</p>
+  </section>
+
+  <details class="console" id="command"><summary>Command Center: explore this portfolio from a terminal</summary>
+    <p class="intro">Type <code>help</code> to see the commands. This site is also a weekend build with Claude, used to learn good agentic-AI practice.</p>
+    <div class="terminal" id="terminal">
+      <div id="termBody" class="term-body" aria-live="polite"></div>
+      <form id="termForm" class="term-form"><label for="termInput">$</label><input id="termInput" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal command input"></form>
+    </div>
+  </details>
+</main>
+<footer class="wrap">© 2026 Aashish Chhabra. This site counts visits anonymously, with no cookies.</footer>
+
+<dialog id="palette" aria-label="Jump to a section">
+  <input id="paletteInput" placeholder="Jump to…" aria-label="Filter sections" autocomplete="off">
+  <ul id="paletteList"></ul>
+</dialog>
+<script>
+(function(){
+"use strict";
+  var termBody = document.getElementById('termBody');
+  var termInput = document.getElementById('termInput');
+  var termForm = document.getElementById('termForm');
+  var terminal = document.getElementById('terminal');
+  var history = [];
+  var historyIdx = -1;
+  var bootPlayed = false;
+
+  function printLine(text, cls){
+    var line = document.createElement('div');
+    line.className = 'term-line' + (cls ? ' ' + cls : '');
+    line.textContent = text;
+    termBody.appendChild(line);
+    termBody.scrollTop = termBody.scrollHeight;
+  }
+  function printCmd(text){
+    var line = document.createElement('div');
+    line.className = 'term-line cmd';
+    line.textContent = text;
+    termBody.appendChild(line);
+    termBody.scrollTop = termBody.scrollHeight;
+  }
+  function printBlock(lines, cls){
+    lines.forEach(function(l){ printLine(l, cls); });
+  }
+
+  var commands = {
+    help: function(){
+      return [
+        'available commands:',
+        '  help                    show this list',
+        '  whoami                  who am I talking to',
+        '  ls                      list sections',
+        '  cat <file>              read a section (e.g. cat about.txt)',
+        '  experience [company]    xtelify | ncr | techm',
+        '  stack [group]           ran | built | own | setup | used | familiar',
+        '  projects                key impact projects',
+        '  credentials             certifications & awards',
+        '  contact                 how to reach me',
+        '  clear                   clear the screen'
+      ];
+    },
+    whoami: function(){
+      return ['guest: a recruiter, an engineer, or just curious. Fair enough.', 'I\'m Aashish Chhabra, platform engineering and architecture leader.', '12+ years. Based in Noida, India. Currently at Airtel (Xtelify).'];
+    },
+    ls: function(){
+      return ['about.txt   experience/   stack.json   projects/   credentials.txt   contact.sh   meta.txt'];
+    },
+    cat: function(arg){
+      if (arg === 'about.txt'){
+        return [
+          'I architect and operate data infrastructure at scale.',
+          'From bare-metal Cloudera clusters that grew to ~390 servers to cloud-native',
+          'OpenShift platforms, I\'ve spent 12+ years turning complex infrastructure',
+          'challenges into reliable, observable systems.'
+        ];
+      }
+      if (arg === 'meta.txt'){
+        return [
+          'This site isn\'t just a portfolio: it\'s a weekend project.',
+          'Built hands-on with Claude to learn agentic AI best practices:',
+          'what to delegate, what to verify, and how to keep an AI',
+          'collaborator honest on a real, shipped codebase.'
+        ];
+      }
+      if (!arg) return ['usage: cat <file>  (try: cat about.txt)'];
+      return ['cat: ' + arg + ': no such file. Try `ls` to see what exists.'];
+    },
+    experience: function(arg){
+      if (!arg){
+        return [
+          'Xtelify (Airtel Digital / Bharti Airtel Limited), Gurugram',
+          '  Senior Lead Engineer, Data Techops   Dec 2024 – Present',
+          '  Lead Engineer                       Jun 2021 – Nov 2024',
+          '  Senior Software Engineer            Sep 2019 – May 2021',
+          'NCR Corporation, Gurugram, Senior Software Engineer       Jan 2018 – Sep 2019',
+          'Tech Mahindra Ltd., Pune, Software Engineer               Jun 2014 – Dec 2017',
+          '',
+          'run `experience xtelify|ncr|techm` for details.'
+        ];
+      }
+      var key = arg.toLowerCase();
+      if (key === 'xtelify' || key === 'airtel'){
+        return [
+          'Xtelify (Airtel Digital / Bharti Airtel Limited), continuous employment since Sep 2019',
+          '',
+          'Senior Lead Engineer, Data Techops (DGM) | Dec 2024 – Present',
+          '  • Service owner and technical lead of Kafka-as-a-Service, a managed Kafka platform for Airtel B2B Cloud customers',
+          '  • Personally built the central CI/CD framework (written in Groovy) connecting 170+ repositories to automated pipelines',
+          '    Onboarding a new project takes about 30 minutes; it took more than 4 days before',
+          '  • From early 2024, led the Airflow environments in CDE\'s internal build, directing the engineer who wrote the Jenkins pipeline and Helm chart; 50+ environments run today',
+          '  • Leading the current initiative to deploy and set up GitHub Enterprise Server with GitHub Actions runners as an on-premises DevSecOps platform for the Airtel B2B Cloud team',
+          '  • Replaced Prisma Cloud with Wiz for image scanning across 170+ repositories in one central change',
+          '  • Contributes to the architecture of CDE (Converged Data Engine), Airtel\'s internal Data Mesh platform, as it\'s packaged for B2B Cloud',
+          '  • Provides line and functional leadership across Development and DevOps, hiring, performance reviews, technical direction',
+          '',
+          'Lead Engineer | Jun 2021 – Nov 2024',
+          '  • Engineered and ran a high-volume Kafka platform on 9 dedicated servers, ~40 Gbps combined in/out traffic',
+          '  • Set Airtel\'s monitoring standards with the Elastic Stack, then handed off once established',
+          '  • Led and contributed to moving applications from Docker Swarm to OpenShift',
+          '  • Added vulnerability scanning to build pipelines; designed the single-workflow CI/CD approach that became the basis for the later framework',
+          '',
+          'Senior Software Engineer | Sep 2019 – May 2021',
+          '  • Owned the production Cloudera platform end to end as it grew from ~15 to ~390 servers and ~19 PB of Hadoop data',
+          '  • Planned and carried out the administration side of the CDH 5.8 → CDP 7.1.6 migration; replaced the NameNode server with no business downtime',
+          '  • Automated daily operations with Python, shell, Ansible, Jenkins, and Airflow'
+        ];
+      }
+      if (key === 'ncr'){
+        return [
+          'NCR Corporation: Senior Software Engineer',
+          '  • Deployed/managed multiple HDP clusters (YARN, Ranger, Hive, Knox, Oozie)',
+          '  • Implemented Kerberos for Active Directory authentication',
+          '  • Built SQOOP pipelines from MySQL/Oracle into Hadoop',
+          '  • Automated Hive partition repair and user onboarding via Ranger Sync',
+          '  • Provided on-call support for production clusters'
+        ];
+      }
+      if (key === 'techm' || key === 'tech mahindra'){
+        return [
+          'Tech Mahindra Ltd.: Software Engineer',
+          '  • Early Big Data work: HDFS migration POCs, SQOOP, Hive, PIG Latin',
+          '  • MySQL optimisation, stored procedures, SQL Server',
+          '  • JSP frontend views and deployment documentation'
+        ];
+      }
+      return ['experience: unknown company "' + arg + '". Try xtelify, ncr, or techm.'];
+    },
+    stack: function(arg){
+      var groups = {
+        ran: 'Cloudera CDH/CDP, Hortonworks HDP, Apache Kafka, YARN, Zookeeper, Kerberos & Ranger, Jenkins, Grafana, Kafka UI, OpenShift (OCP), Kubernetes, Docker, Helm, Apache Airflow, RHEL/CentOS 7-8, Kernel Tuning, Systemd',
+        built: 'Central CI/CD Framework, Groovy, Python automation, Ansible automation, Kafka cluster provisioning, Shell Scripting',
+        own: 'Kafka-as-a-Service stack: React, Smithy, Java Spring Boot, Temporal, PostgreSQL, Redis, Prometheus, OpenTelemetry, Helm, Argo CD; Airtel B2B Cloud',
+        leading: 'GitHub Enterprise Server, GitHub Actions (initiative in progress)',
+        setup: 'Elastic Stack (ELK), Elasticsearch APM, Fleet, Synthetics, Spark Operator, Trino, JupyterHub, Black Duck, Coverity, Wiz',
+        used: 'Java, Pandas, SQL, MySQL, SQL Server, Apache Hive, SQOOP, Oozie, Docker Swarm, Cluster Shell, RPM/TAR Packaging, VAPT remediation, Linux VM hardening, Container compliance, HashiCorp Vault',
+        familiar: 'Microsoft Azure (AZ-900), Oracle'
+      };
+      if (!arg) return ['grouped by depth: ran, built, own, leading, setup, used, familiar', 'run `stack <group>` for the list, e.g. `stack ran`.'];
+      var key = arg.toLowerCase();
+      if (groups[key]) return [groups[key]];
+      return ['stack: unknown group "' + arg + '".'];
+    },
+    projects: function(){
+      return [
+        'Cloudera Scale-Up        ~15 → ~390 servers, ~19 PB, owned end to end until mid-2021',
+        'CDH → CDP Migration      CDH 5.8 → CDP 7.1.6 · NameNode swap, zero downtime',
+        'Kafka Platform           9 brokers · ~40 Gbps · dual auth · Cruise Control',
+        'Kafka-as-a-Service       Service owner · managed Kafka for Airtel B2B Cloud',
+        'CI/CD Framework          170+ repos, one pipeline · Prisma Cloud → Wiz cutover',
+        'Container Migration      Docker Swarm → OpenShift OCP',
+        'Full-Stack Observability ELK + APM + Fleet + Synthetics',
+        '',
+        'see Selected work above for the full story.'
+      ];
+    },
+    credentials: function(){
+      return [
+        'Management Development Programme, IIM Indore, 2024',
+        'Microsoft Certified: Azure Fundamentals (AZ-900), 2024',
+        'HDP Certified Developer, Hortonworks, 2017',
+        '',
+        'Awards: Employee of the Month, Eureka Award, Best Team Award (Airtel) ·',
+        'ACE, Bravo, Highest Learner, Pat on the Back, Best Team (Tech Mahindra)'
+      ];
+    },
+    contact: function(){
+      return [
+        'email     chhabra.aashish23@gmail.com',
+        'linkedin  linkedin.com/in/aashishchhabra',
+        'phone     +91-7875570666',
+        'location  Noida, Uttar Pradesh, India'
+      ];
+    },
+    date: function(){
+      return [new Date().toString()];
+    },
+    sudo: function(){
+      return ['Permission denied: guest is not in the sudoers file.', 'This incident will be reported. (Not really. But `contact` me anyway.)'];
+    },
+    clear: function(){
+      termBody.innerHTML = '';
+      return null;
+    }
+  };
+
+  function runCommand(raw){
+    var trimmed = raw.trim();
+    if (!trimmed) return;
+    printCmd(trimmed);
+    history.push(trimmed);
+    historyIdx = history.length;
+
+    var parts = trimmed.split(/\s+/);
+    var name = parts[0].toLowerCase();
+    var arg = parts.slice(1).join(' ');
+
+    if (commands.hasOwnProperty(name)){
+      var out = commands[name](arg);
+      if (out) printBlock(out, name === 'sudo' ? 'amber' : 'muted');
+    } else {
+      printLine('command not found: ' + name + '. Type `help` for a list.', 'muted');
+    }
+  }
+
+  termForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    runCommand(termInput.value);
+    termInput.value = '';
+  });
+  termInput.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowUp'){
+      if (historyIdx > 0){ historyIdx--; termInput.value = history[historyIdx] || ''; }
+      e.preventDefault();
+    } else if (e.key === 'ArrowDown'){
+      if (historyIdx < history.length){ historyIdx++; termInput.value = history[historyIdx] || ''; }
+      e.preventDefault();
+    }
+  });
+  terminal.addEventListener('click', function(){ termInput.focus(); });
+
+
+var $=function(id){ return document.getElementById(id); };
+var reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* analytics events (GoatCounter, no cookies) */
+document.addEventListener('click',function(e){
+  var el=e.target.closest&&e.target.closest('[data-track]');
+  if(el&&window.goatcounter&&window.goatcounter.count){ var n=el.getAttribute('data-track'); window.goatcounter.count({path:n,title:n,event:true}); }
+},true);
+
+/* theme */
+var tt=$('themeToggle');
+function themeLabel(){ var dark=document.documentElement.getAttribute('data-theme')==='dark'; tt.textContent=dark?'Light':'Dark'; tt.setAttribute('aria-label','Switch to '+(dark?'light':'dark')+' theme'); document.querySelector('meta[name="theme-color"]').content=dark?'#0E161E':'#F5F7F9'; }
+function toggleTheme(){ var next=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark'; document.documentElement.setAttribute('data-theme',next); try{localStorage.setItem('theme',next);}catch(e){} themeLabel(); }
+tt.addEventListener('click',toggleTheme); themeLabel();
+
+/* pipeline */
+var S={
+  after:{time:'~30 min',steps:[['Add a marker file','A small file goes into the repository','Wired in'],['Build','Shared, centrally maintained pipeline','Passed'],['Test','Comes with the same pipeline','Passed'],['Security scan','Black Duck, Coverity and Wiz','Passed']]},
+  before:{time:'4+ days',steps:[['Clone a pipeline','A DevOps engineer copies it for the new project','Manual'],['Test the copy','Check that it works for this repository','Manual'],['Configure webhooks','Connect the repository to the pipeline','Manual'],['Repeat','Every new project starts over','Manual']]}
+};
+var mode='after', timers=[];
+function render(animate){
+  timers.forEach(clearTimeout); timers=[];
+  var m=S[mode], auto=mode==='after', list=$('stages');
+  list.innerHTML=m.steps.map(function(s){ return '<li class="'+(auto&&!animate?'done':'')+'"><b>'+s[0]+'</b><span>'+s[1]+'</span><em>'+(animate&&auto?'Waiting':s[2])+'</em></li>'; }).join('');
+  $('time').innerHTML=m.time+'<small>to onboard a project</small>';
+  $('replay').style.visibility=auto?'visible':'hidden';
+  $('before').setAttribute('aria-pressed',mode==='before'); $('after').setAttribute('aria-pressed',mode==='after');
+  if(!animate||!auto) return;
+  [].forEach.call(list.children,function(li,i){
+    var em=li.querySelector('em');
+    timers.push(setTimeout(function(){ li.className='run'; em.textContent='Running'; },300+i*550));
+    timers.push(setTimeout(function(){ li.className='done'; em.textContent=m.steps[i][2]; },800+i*550));
+  });
+}
+function setMode(m){ mode=m; render(!reduceMotion); try{ window.history.replaceState(null,'',(m==='before'?'?view=before':location.pathname)+location.hash); }catch(e){} }
+$('before').onclick=function(){ setMode('before'); };
+$('after').onclick=function(){ setMode('after'); };
+$('replay').onclick=function(){ render(!reduceMotion); };
+if(/view=before/.test(location.search)) mode='before';
+render(!reduceMotion);
+
+/* skill context notes */
+document.addEventListener('click',function(e){
+  var b=e.target.closest&&e.target.closest('button.has-note'); if(!b) return;
+  var g=b.closest('.group'), out=g.querySelector('.chipnote'), on=b.getAttribute('aria-pressed')!=='true';
+  g.querySelectorAll('button.has-note').forEach(function(x){ x.setAttribute('aria-pressed','false'); });
+  b.setAttribute('aria-pressed',on);
+  out.textContent=on?b.textContent+': '+b.getAttribute('data-note'):'';
+});
+
+/* copy */
+document.querySelectorAll('.copy').forEach(function(b){
+  b.addEventListener('click',function(){
+    function say(t){ b.textContent=t; setTimeout(function(){ b.textContent='Copy'; },1600); }
+    try{ navigator.clipboard.writeText(b.getAttribute('data-copy')).then(function(){ say('Copied'); },function(){ say('Select and copy'); }); }catch(e){ say('Select and copy'); }
+  });
+});
+
+/* terminal greeting on first open */
+var con=$('command');
+con.addEventListener('toggle',function(){ if(con.open&&!$('termBody').childNodes.length){ printLine("type 'help' to see available commands",'muted'); termInput.focus(); } });
+
+/* jump palette */
+var pal=$('palette'), inp=$('paletteInput'), ul=$('paletteList');
+function go(id){ return function(){ var el=$(id); if(el.tagName==='DETAILS') el.open=true; el.scrollIntoView({behavior:reduceMotion?'auto':'smooth'}); }; }
+var items=[['Selected work',go('work')],['Career',go('career')],['How I work',go('how')],['Skills',go('skills')],['Certifications and awards',go('credentials')],['Contact',go('contact')],['Résumé downloads',go('resume')],['Command Center',go('command')],['Switch theme',toggleTheme]];
+function fill(){
+  var q=inp.value.toLowerCase(); ul.textContent='';
+  items.filter(function(i){ return i[0].toLowerCase().indexOf(q)>-1; }).forEach(function(i){
+    var li=document.createElement('li'), b=document.createElement('button'); b.type='button'; b.textContent=i[0];
+    b.onclick=function(){ pal.close(); i[1](); }; li.appendChild(b); ul.appendChild(li);
+  });
+}
+function openPalette(){ inp.value=''; fill(); pal.showModal(); inp.focus(); }
+$('openPalette').onclick=openPalette;
+inp.addEventListener('input',fill);
+inp.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); var f=ul.querySelector('button'); if(f) f.click(); } });
+pal.addEventListener('click',function(e){ if(e.target===pal) pal.close(); });
+document.addEventListener('keydown',function(e){ if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){ e.preventDefault(); if(!pal.open) openPalette(); } });
+
+})();
+</script>
+<script data-goatcounter="https://aashishc.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
