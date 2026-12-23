@@ -132,6 +132,51 @@ dialog li button:hover,dialog li button:focus-visible{ background:var(--page); c
 
 @media (max-width:620px){ nav .jump{ display:none; } }
 .row summary>span{ display:inline; } .row summary b{ margin-right:16px; }
+body{ overflow-x:clip; }
+.story{ --ink:#F2F6FA; --soft:#B9C7D8; --line:rgba(255,255,255,.22); --card:rgba(255,255,255,.07); --blue:#9CC2FF; --hot:#FFC266;
+  color:var(--ink); background:var(--band); box-shadow:0 0 0 100vmax var(--band); clip-path:inset(0 -100vmax); padding:56px 0; }
+.s-ci{ --band:#111C2B; } .s-kafka{ --band:#1B2F73; } .s-cloud{ --band:#0E4034; }
+.story h3{ font:700 clamp(26px,3.6vw,38px)/1.15 var(--display); max-width:22ch; margin-bottom:20px; }
+.kind,.say,.behind,figcaption{ color:var(--soft); } .kind{ margin-bottom:8px; font-weight:600; }
+.say{ max-width:62ch; margin-bottom:20px; } .behind,figcaption{ font-size:13px; margin-top:12px; }
+.pdr{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:20px; margin:0 0 28px; }
+.pdr div{ border-top:2px solid var(--line); padding-top:10px; } .pdr div:nth-child(3){ border-color:var(--hot); }
+.pdr dt{ font:700 16px var(--display); margin-bottom:4px; } .pdr dd{ margin:0; font-size:15px; color:var(--soft); }
+.play{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.3fr); gap:24px; align-items:start; }
+.label{ margin-bottom:8px; font-weight:600; }
+.seg{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; }
+.seg button,.pill{ font:500 15px var(--body); min-height:44px; padding:0 16px; border-radius:8px; border:1px solid var(--line); background:transparent; color:var(--ink); cursor:pointer; }
+.seg button:hover,.pill:hover{ border-color:var(--ink); }
+.seg button[aria-pressed="true"]{ background:var(--ink); color:#111C2B; }
+.check{ display:flex; gap:10px; align-items:center; min-height:44px; cursor:pointer; } .check input{ width:20px; height:20px; accent-color:var(--hot); }
+figure{ margin:0; min-width:0; }
+pre{ margin:0; background:#070E18; border:1px solid var(--line); border-radius:10px; padding:16px; font:500 14px/1.8 var(--mono); overflow-x:auto; min-height:210px; }
+pre .k{ color:var(--blue); } pre .c{ color:#8EA2BA; } pre .new{ color:var(--hot); }
+.flow{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:22px; }
+.flow li{ position:relative; display:flex; }
+.flow li+li::before{ content:""; position:absolute; left:-22px; top:50%; width:22px; height:2px; background:var(--line); }
+.flow button{ flex:1; text-align:left; min-height:88px; padding:12px; border-radius:10px; border:1.5px solid var(--line); background:var(--card); color:var(--ink); cursor:pointer; font:600 15px var(--body); }
+.flow button span{ display:block; font-weight:400; font-size:13px; color:var(--soft); }
+.flow button:hover{ border-color:var(--ink); }
+.flow button[aria-pressed="true"]{ border-color:var(--hot); box-shadow:0 0 0 1px var(--hot); }
+.detail{ margin-top:18px; border-left:3px solid var(--hot); padding-left:16px; min-height:96px; max-width:72ch; } .detail h4{ margin:0 0 4px; font:700 18px var(--display); }
+.foot{ display:flex; flex-wrap:wrap; gap:20px; align-items:center; margin-top:16px; } .foot a{ display:inline-flex; align-items:center; min-height:44px; }
+.story :focus-visible{ outline-color:var(--hot); }
+.count{ font:600 20px var(--body); } .count b{ font:700 clamp(56px,10vw,112px)/1 var(--display); font-variant-numeric:tabular-nums; margin-right:12px; }
+#grow{ width:100%; min-height:44px; accent-color:var(--hot); }
+#cluster{ display:block; width:100%; margin-top:8px; }
+.did{ list-style:none; margin:20px 0 0; padding:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:20px; } .did li{ border-top:2px solid var(--line); padding-top:10px; font-size:15px; }
+.subhead{ margin-top:48px; }
+#stages{ grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:16px; }
+#stages li{ padding:12px 10px; } #stages li+li::before{ left:-18px; width:16px; }
+@media (max-width:860px){
+  .pdr,.did{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .play{ grid-template-columns:minmax(0,1fr); }
+  .flow{ grid-template-columns:minmax(0,1fr); gap:16px; } .flow li+li::before{ left:24px; top:-18px; width:2px; height:18px; } .flow button{ min-height:56px; }
+  #stages{ grid-auto-flow:row; grid-template-columns:minmax(0,1fr); gap:18px; } #stages li+li::before{ left:24px; top:-20px; width:2px; height:18px; }
+}
+@media (max-width:480px){ .pdr,.did{ grid-template-columns:minmax(0,1fr); } }
+.skip{ left:-9999px; top:12px; } .skip:focus{ left:12px; }
 </style>
 </head>
 <body>
@@ -148,7 +193,7 @@ dialog li button:hover,dialog li button:focus-visible{ background:var(--page); c
 <main id="main" class="wrap" tabindex="-1">
   <section class="hero" aria-label="Introduction">
     <h1>Pipeline onboarding took more than 4&nbsp;days. Now it takes about 30&nbsp;minutes.</h1>
-    <p class="lede">I built the central CI/CD framework behind that change. It connects 170+ repositories to shared build, test and security-scan pipelines.</p>
+    <p class="lede">I built the central CI/CD framework behind that change. It connects 170+ repositories to shared pipelines that build, test, scan and deploy.</p>
     <p class="open">Open to senior engineering and leadership roles in India, Australia (permanent resident, full work rights) and the UK (visa sponsorship required). Based in Noida, India.</p>
     <p class="cvline">Résumé (PDF): <a data-track="hero-resume-india" href="https://aashishc.dev/Aashish-Chhabra-Resume-India.pdf" target="_blank" rel="noopener">India</a><a data-track="hero-resume-australia" href="https://aashishc.dev/Aashish-Chhabra-Resume-Australia.pdf" target="_blank" rel="noopener">Australia</a><a data-track="hero-resume-uk" href="https://aashishc.dev/Aashish-Chhabra-CV-UK.pdf" target="_blank" rel="noopener">United Kingdom</a></p>
     <div class="demo">
@@ -161,16 +206,58 @@ dialog li button:hover,dialog li button:focus-visible{ background:var(--page); c
       </div>
       <ol id="stages">
         <li class="done"><b>Add a marker file</b><span>A small file goes into the repository</span><em>Wired in</em></li>
-        <li class="done"><b>Build</b><span>Shared, centrally maintained pipeline</span><em>Passed</em></li>
-        <li class="done"><b>Test</b><span>Comes with the same pipeline</span><em>Passed</em></li>
+        <li class="done"><b>Build</b><span>Developer’s own command</span><em>Passed</em></li>
+        <li class="done"><b>Test</b><span>Part of the same pipeline</span><em>Passed</em></li>
+        <li class="done"><b>Package</b><span>Developer’s own command</span><em>Passed</em></li>
         <li class="done"><b>Security scan</b><span>Black Duck, Coverity and Wiz</span><em>Passed</em></li>
+        <li class="done"><b>Deploy</b><span>Developer’s own command</span><em>Passed</em></li>
       </ol>
       <p class="note"><span>An illustration of the flow, not a live pipeline.</span><button type="button" class="textbtn" id="replay">Run it again</button></p>
     </div>
   </section>
 
   <section id="work"><h2>Selected work</h2>
-    <article class="case"><strong>170+ repos</strong><div><h3>CI/CD Framework</h3><p>Any repository with a small marker file is wired into shared, centrally maintained pipelines, including Black Duck, Coverity and Wiz security scanning. Tooling changes reach every repository without developers editing anything. I built the framework in Groovy, with pipeline templates and Groovy functions.</p></div></article><article class="case"><strong>Multi-tenant</strong><div><h3>Kafka-as-a-Service</h3><p>I’m the service owner and technical lead of this managed Kafka platform for Airtel B2B Cloud customers. I cover architecture, technology choices, pull-request reviews, security analysis and service readiness. It’s built on React, Java Spring Boot, Temporal, PostgreSQL, Redis and Argo CD.</p><a class="more" href="case-study-kaas.html">Read the case study</a></div></article><article class="case"><strong>15 → 390 servers</strong><div><h3>Cloudera Scale-Up</h3><p>I owned the production platform end to end as it grew from ~15 to ~390 servers and ~19 PB of Hadoop data. I installed, configured, upgraded and scaled it, resolved operating-system and network faults, ran disaster recovery and carried out the administration side of the CDH to CDP migration. I began sharing ownership once it was stable, around mid-2021.</p></div></article>
+<article class="story s-ci" aria-labelledby="h-ci">
+  <p class="kind">Central CI/CD framework, 170+ repositories</p>
+  <h3 id="h-ci">Freedom for developers, with the responsibility that comes with it</h3>
+  <dl class="pdr">
+    <div><dt>Problem</dt><dd>Onboarding a project took a DevOps engineer more than 4 days.</dd></div>
+    <div><dt>Decision</dt><dd>One marker file onboards a repository. Developers write their own build, package and deploy commands, with their own tools and arguments.</dd></div>
+    <div><dt>Hardest part</dt><dd>Getting developers to write those commands themselves. The DevOps team provides the platform; developers own what runs on it.</dd></div>
+    <div><dt>Result</dt><dd>Onboarding takes about 30 minutes.</dd></div>
+  </dl>
+  <div class="play">
+    <div class="controls">
+      <p class="label" id="toolLabel">Pick a build tool</p>
+      <div class="seg" role="group" aria-labelledby="toolLabel">
+        <button type="button" data-tool="maven" aria-pressed="true">Maven</button><button type="button" data-tool="gradle" aria-pressed="false">Gradle</button><button type="button" data-tool="pip" aria-pressed="false">pip</button><button type="button" data-tool="poetry" aria-pressed="false">Poetry</button>
+      </div>
+      <label class="check"><input type="checkbox" id="image"> This project needs an image</label>
+    </div>
+    <figure><pre id="marker" translate="no"></pre><figcaption>Example only. The file format, names and commands are illustrative.</figcaption></figure>
+  </div>
+</article>
+
+<article class="story s-kafka" aria-labelledby="h-kafka">
+  <p class="kind">Kafka-as-a-Service, Airtel B2B Cloud</p>
+  <h3 id="h-kafka">Follow a request for a new topic</h3>
+  <p class="say">I’m the service owner and technical lead. Select a step to see what it does.</p>
+  <ol class="flow" id="flow"></ol>
+  <div class="detail" aria-live="polite"><h4 id="flowTitle"></h4><p id="flowBody"></p></div>
+  <p class="behind">Behind the flow: PostgreSQL and Redis for state and rate limits, Prometheus, Grafana and Elastic for observability, Jenkins and Argo CD for delivery.</p>
+  <div class="foot"><button type="button" class="pill" id="send">Send a request</button><a href="case-study-kaas.html">Read the case study</a></div>
+</article>
+
+<article class="story s-cloud" aria-labelledby="h-cloud">
+  <p class="kind">Cloudera platform</p>
+  <h3 id="h-cloud">From about 15 servers to about 390</h3>
+  <p class="say">I owned the production platform end to end as it grew, to about 19 PB of Hadoop data. Drag to grow the cluster.</p>
+  <p class="count"><b id="count">390</b> servers</p>
+  <input type="range" id="grow" min="15" max="390" value="390" aria-label="Number of servers">
+  <canvas id="cluster" aria-hidden="true"></canvas>
+  <ul class="did"><li>Installed, configured, upgraded and scaled it</li><li>Resolved operating-system and network faults</li><li>Ran disaster recovery</li><li>Carried out the administration side of the CDH 5.8 to CDP 7.1.6 migration</li></ul>
+  <p class="behind">One square is one server. The slider illustrates scale; it isn’t a growth timeline.</p>
+</article>
     <h3 class="subhead">More work</h3>
     <details class="row"><summary><span><b>Kafka Platform</b><span>9 Brokers · ~40 Gbps · Dual Auth · Cruise Control</span></span></summary><p>Engineered and ran a Kafka platform for Airtel: 9 dedicated bare-metal brokers carrying ~40 Gbps of combined streaming traffic from across India, dual Kerberos/SCRAM authentication, Cruise Control for rebalancing, and real-time observability via Grafana, Kafka UI, and Telegram alerting.</p><a class="more" href="case-study-kafka.html">Read the case study</a></details><details class="row"><summary><span><b>Security Tooling Cutover</b><span>170+ Repos · Prisma Cloud → Wiz</span></span></summary><p>Replaced Prisma Cloud with Wiz for image scanning across 170+ repositories in a single central change (Oct 2026), made possible by the central CI/CD framework, so no developer had to touch their own pipeline.</p></details><details class="row"><summary><span><b>CDH → CDP Migration</b><span>CDH 5.8 → CDP 7.1.6</span></span></summary><p>Planned and carried out the administration side of the CDH 5.8 → CDP 7.1.6 upgrade, while developer teams migrated their ETL jobs. Separately, replaced the Cloudera NameNode server with no business downtime.</p></details><details class="row"><summary><span><b>Container Migration</b><span>Docker Swarm → OpenShift OCP</span></span></summary><p>Led and contributed to moving in-house applications and microservices off Docker Swarm and onto OpenShift Container Platform, standardising CI/CD and automation for the team along the way.</p></details><details class="row"><summary><span><b>Full-Stack Observability</b><span>ELK + APM + Fleet + Synthetics</span></span></summary><p>Set the standards for and drove adoption of a complete Elastic Stack: centralised logging, APM tracing, Fleet-managed agents, and Synthetics, then moved on to other work once it was established.</p></details>
   </section>
@@ -461,7 +548,7 @@ tt.addEventListener('click',toggleTheme); themeLabel();
 
 /* pipeline */
 var S={
-  after:{time:'~30 min',steps:[['Add a marker file','A small file goes into the repository','Wired in'],['Build','Shared, centrally maintained pipeline','Passed'],['Test','Comes with the same pipeline','Passed'],['Security scan','Black Duck, Coverity and Wiz','Passed']]},
+  after:{time:'~30 min',steps:[['Add a marker file','A small file goes into the repository','Wired in'],['Build','Developer’s own command','Passed'],['Test','Part of the same pipeline','Passed'],['Package','Developer’s own command','Passed'],['Security scan','Black Duck, Coverity and Wiz','Passed'],['Deploy','Developer’s own command','Passed']]},
   before:{time:'4+ days',steps:[['Clone a pipeline','A DevOps engineer copies it for the new project','Manual'],['Test the copy','Check that it works for this repository','Manual'],['Configure webhooks','Connect the repository to the pipeline','Manual'],['Repeat','Every new project starts over','Manual']]}
 };
 var mode='after', timers=[];
@@ -475,8 +562,8 @@ function render(animate){
   if(!animate||!auto) return;
   [].forEach.call(list.children,function(li,i){
     var em=li.querySelector('em');
-    timers.push(setTimeout(function(){ li.className='run'; em.textContent='Running'; },300+i*550));
-    timers.push(setTimeout(function(){ li.className='done'; em.textContent=m.steps[i][2]; },800+i*550));
+    timers.push(setTimeout(function(){ li.className='run'; em.textContent='Running'; },300+i*400));
+    timers.push(setTimeout(function(){ li.className='done'; em.textContent=m.steps[i][2]; },700+i*400));
   });
 }
 function setMode(m){ mode=m; render(!reduceMotion); try{ window.history.replaceState(null,'',(m==='before'?'?view=before':location.pathname)+location.hash); }catch(e){} }
@@ -525,6 +612,47 @@ inp.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefaul
 pal.addEventListener('click',function(e){ if(e.target===pal) pal.close(); });
 document.addEventListener('keydown',function(e){ if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){ e.preventDefault(); if(!pal.open) openPalette(); } });
 
+/* CI/CD: example marker file */
+var TOOLS={maven:['mvn compile','mvn package'],gradle:['./gradlew classes','./gradlew assemble'],pip:['pip install -r requirements.txt','python -m build'],poetry:['poetry install','poetry build']}, tool='maven';
+function marker(){
+  var t=TOOLS[tool], img=$('image').checked;
+  function row(k,v,cls){ return '<span class="'+(cls||'k')+'">'+k+':</span> '+v+'\n'; }
+  $('marker').innerHTML='<span class="c"># example marker file in the repository</span>\n'+row('build',t[0])+row('package',t[1])+row('deploy','&lt;your deploy command&gt;')+(img?row('BUILD_IMAGE','true','new')+row('image_script','./build-image.sh','new'):'<span class="c"># no image for this project</span>');
+}
+document.querySelectorAll('[data-tool]').forEach(function(b){ b.addEventListener('click',function(){
+  tool=b.getAttribute('data-tool'); document.querySelectorAll('[data-tool]').forEach(function(x){ x.setAttribute('aria-pressed',x===b); }); marker(); }); });
+$('image').addEventListener('change',marker); marker();
+
+/* Kafka-as-a-Service request flow */
+var FLOW=[['Web front end','React','Airtel B2B Cloud customers provision and manage their own Kafka environments here: new tenants, topics and ACLs, without filing a ticket.'],
+['Validation','Smithy','The API contract is defined in Smithy first and generates consistent client and server code, so both sides agree on one schema.'],
+['Provisioner','Java Spring Boot','The core service. It validates requests, starts provisioning workflows and enforces per-tenant quotas.'],
+['Workflow','Temporal','Provisioning runs as a durable, multi-step workflow. Each step retries on its own and survives a service restart, so a partly provisioned tenant resumes where it stopped.'],
+['Kafka cluster','Created for the tenant','The service monitors the Kafka clusters it creates for tenants, as well as itself.']];
+var flow=$('flow'), flowTimers=[];
+function show(i){
+  flow.querySelectorAll('button').forEach(function(b,j){ b.setAttribute('aria-pressed',i===j); });
+  $('flowTitle').textContent=FLOW[i][0]; $('flowBody').textContent=FLOW[i][2];
+}
+function stopFlow(){ flowTimers.forEach(clearTimeout); flowTimers=[]; }
+FLOW.forEach(function(s,i){
+  var li=document.createElement('li'), b=document.createElement('button'), sp=document.createElement('span');
+  b.type='button'; b.textContent=s[0]; sp.textContent=s[1]; b.appendChild(sp); b.onclick=function(){ stopFlow(); show(i); }; li.appendChild(b); flow.appendChild(li);
+});
+show(0);
+$('send').onclick=function(){ stopFlow(); if(reduceMotion){ show(FLOW.length-1); return; } FLOW.forEach(function(_,i){ flowTimers.push(setTimeout(function(){ show(i); },i*900)); }); };
+
+/* Cloudera scale */
+var cv=$('cluster'), grow=$('grow');
+function draw(){
+  var w=cv.clientWidth; if(!w) return;
+  var cols=w>700?39:26, step=w/cols, rows=Math.ceil(390/cols), h=rows*step, dpr=window.devicePixelRatio||1, n=+grow.value;
+  cv.width=w*dpr; cv.height=h*dpr; cv.style.height=h+'px';
+  var c=cv.getContext('2d'); c.scale(dpr,dpr);
+  for(var i=0;i<390;i++){ c.fillStyle=i<15?'#FFC266':i<n?'#6FE0B8':'rgba(255,255,255,.12)'; c.fillRect((i%cols)*step+1.5,Math.floor(i/cols)*step+1.5,step-3,step-3); }
+  $('count').textContent=n;
+}
+grow.addEventListener('input',draw); window.addEventListener('resize',draw); draw();
 })();
 </script>
 <script data-goatcounter="https://aashishc.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
