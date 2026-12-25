@@ -2,7 +2,7 @@
 
 Personal portfolio site for Aashish Chhabra — Senior Lead Engineer, platform engineering and architecture leader.
 
-Single-page site built with plain HTML, CSS, and JavaScript — no build step, no local dependencies. Everything lives in `index.html`. The one exception is [Three.js](https://threejs.org/) (r128, loaded via `<script>` tags from jsDelivr) which drives the interactive 3D node cluster in the hero; if it fails to load, the hero gracefully falls back to a lightweight 2D canvas animation.
+Plain HTML, CSS and JavaScript with no build step and no libraries. The home page is `index.html` (inline styles and script); fonts come from Google Fonts.
 
 ## Local preview
 
@@ -28,30 +28,25 @@ The domain is registered on Cloudflare. Records point at GitHub Pages' four apex
 - `A` records for the apex domain (`aashishc.dev`) → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
 - Optional `CNAME` record for `www` → `aashishchhabra.github.io`
 
-If the domain ever moves to a new registrar/DNS provider, or Pages needs to be re-pointed, the `CNAME` file and the `og:url` / `canonical` / `og:image` / `twitter:image` meta tags in `index.html` and `case-study-kafka.html` are where the domain is hardcoded.
+If the domain ever moves to a new registrar/DNS provider, or Pages needs to be re-pointed, the `CNAME` file and the `og:url` / `canonical` / `og:image` / `twitter:image` meta tags in `index.html` and both case study pages, plus `robots.txt` and `sitemap.xml`, are where the domain is hardcoded.
 
 ## Features
 
-- 3D interactive node-cluster hero (Three.js + OrbitControls) — mouse-drag to rotate (desktop), click/tap amber nodes for stats; touch scrolls normally rather than rotating the scene
-- Working terminal ("Command Center") — explore experience, stack, and projects via real shell commands
-- Simulated ops telemetry widget (clearly labeled illustrative, not real production data)
-- Draggable career timeline scrubber with an animated growth metric
-- Expandable project case-study cards, including a full deep-dive page for the Kafka Platform build
-- Tech stack grouped and filterable by depth of involvement (ran, built, own, leading now, set up, used), animated skill radar chart, scroll reveals throughout
-- Light/dark theme toggle (persisted, defaults to system preference)
-- Command palette (`⌘K` / `Ctrl+K`) — jump to any section or run an action from the keyboard
-- One-click copy on email/phone with toast confirmation
-- Downloadable PDF résumé — 3 country-localized variants (India / Australia / UK), generated from one structured facts file
-- Anonymous, cookie-free visit counting via GoatCounter (`aashishc.goatcounter.com`); elements with a `data-track` attribute are counted as click events (`resume-pdf-*`, `resume-docx-*`, `contact-*`, `copy-*`)
-- Open Graph / Twitter meta tags with a generated social preview image
-- Placeholder cards in the footer for future `blog.aashishc.dev` / video subdomains
+- Pipeline hero comparing project onboarding before and after the CI/CD framework
+- Three project stories: CI/CD (example marker file), Kafka-as-a-Service (request flow) and Cloudera (cluster scale), plus five shorter project tiles
+- Career steps, "How I work" switches, skills grouped by depth, certifications and awards
+- Contact section by country (India, Australia, UK) with the matching résumé as PDF or Word
+- Two case study pages with interactive architecture diagrams
+- Command Center terminal and a `⌘K` / `Ctrl+K` jump palette
+- Light and dark themes (saved, defaults to the system preference); content stays readable without JavaScript
+- Anonymous, cookie-free visit counting via GoatCounter (`aashishc.goatcounter.com`); elements with a `data-track` attribute are counted as click events (`resume-pdf-*`, `resume-docx-*`, `hero-resume-*`, `contact-*`, `copy-*`)
 
 ## Structure
 
-- `index.html` — the main single-page site (HTML/CSS/JS inline)
-- `case-study-kafka.html` — deep-dive case study for the Kafka Platform project, with an interactive architecture diagram
-- `case-study-kaas.html` — deep-dive case study for Kafka-as-a-Service, with an interactive architecture diagram
-- `shared-tokens.css` — theme variables and base resets shared by every page
+- `index.html` — the home page
+- `case-study-kafka.html`, `case-study-kaas.html` — case studies
+- `tokens.css` — colours, fonts and base styles shared by every page
+- `404.html`, `robots.txt`, `sitemap.xml` — error page and search engine files
 - `resume-data/facts.yaml` — single source of truth for résumé content, tagged against the private career-history evidence register
 - `resume-data/generate_resume.py` — generator (reportlab + python-docx); run `python3 resume-data/generate_resume.py` after editing `facts.yaml` to regenerate every PDF and Word file; PDFs embed the bundled Liberation Sans fonts in `resume-data/fonts/` (SIL OFL) so text extracts cleanly in any parser
 - `Aashish-Chhabra-Resume-India`, `Aashish-Chhabra-Resume-Australia`, `Aashish-Chhabra-CV-UK` (each as `.pdf` and `.docx`) — the generated résumés: India 3 pages, Australia 3 pages, UK a 3-page CV
