@@ -223,6 +223,9 @@ h2{ letter-spacing:-.01em; }
 }
 @media (max-width:420px){ .tiles{ grid-template-columns:minmax(0,1fr); } }
 @media (pointer:coarse){ .reach a{ display:inline-flex; align-items:center; min-height:44px; } }
+.tile summary{ display:flex; flex-direction:column; min-height:180px; }
+.tile summary::after{ margin-top:auto; padding-top:8px; }
+@media (min-width:861px) and (max-width:1060px){ .tiles{ grid-template-columns:repeat(3,minmax(0,1fr)); } }
 </style>
 </head>
 <body>
