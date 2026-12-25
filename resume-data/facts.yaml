@@ -1,34 +1,5 @@
-# Single source of truth for all 3 résumé variants (India / Australia / UK).
-#
-# This is the only place résumé facts get entered or corrected. Written against
-# the confidence-graded evidence register in the private career-history document
-# (Version 4, 24 Nov 2026); `register_id` traces each fact back to its register
-# row ("owner-stated" bullets map to R46-R50 in version 4). Owner corrections
-# from November 2026, all now recorded in version 4:
-#   - OpenTelemetry was implemented for Kafka-as-a-Service observability.
-#   - OpenShift work is hands-on (Helm deployments, production troubleshooting,
-#     security-context hardening).
-#   - Kubernetes, Docker, Helm and Apache Airflow are day-to-day tools.
-#   - 19 PB (R16, "résumé only" in the register) is confirmed: the Hadoop data
-#     on the ~390-node Cloudera cluster he administered. Resolves Open item 4.
-#   - The OpenShift Local set-up on virtual machines was his own work.
-#   - As Cloudera administrator he supported big-data ETL workloads (Spark and
-#     Ab Initio jobs) and helped developers tune queries and job stages (R50).
-#   - CDE's Airflow environments were handed to the support and BAU team
-#     (the register, R27, says "a peer").
-#   - Day-to-day Airflow work means writing DAGs for housekeeping jobs, plus
-#     Python and shell alerting scripts for systems and open-source tools
-#     without built-in alerting. This is separate from running Airflow
-#     environments.
-# Still unconfirmed and left out: the Innovation Program web tool and the 5/5
-# customer-satisfaction scores (Tech Mahindra); Tech Mahindra design,
-# estimation and testing duties are deliberately omitted.
-#
-# R8 (Warehouse System) and R43 (awards) are "résumé-only" in the register and
-# are used only in the register's own scoped wording (no dates or counts for
-# awards). Nothing marked Open or Excluded appears. No headcounts anywhere.
-#
-# British/Australian spelling is used throughout; it is also normal in India.
+# Source of truth for the résumé variants (India / Australia / UK).
+# Edit here, then run: python3 resume-data/generate_resume.py
 #
 # `tier` on a bullet controls which variants carry it:
 #   1 = every variant
@@ -57,8 +28,8 @@ au_voice_sms_available: true
 
 # One-line status shown directly under the contact line, per country.
 status_line:
-  australia: "Work rights: Australian Permanent Resident (subclass 190). Full work rights, no employer sponsorship required. Currently based in Noida, India; ready to relocate to Melbourne, Victoria within 45 days of receiving an offer."   # R45 + owner-stated
-  uk_europe: "Right to work: requires UK Skilled Worker visa sponsorship."   # owner-stated
+  australia: "Work rights: Australian Permanent Resident (subclass 190). Full work rights, no employer sponsorship required. Currently based in Noida, India; ready to relocate to Melbourne, Victoria within 45 days of receiving an offer."
+  uk_europe: "Right to work: requires UK Skilled Worker visa sponsorship."
 
 summary:
   # India: short, keyword-led (role | years | stack | top achievement).
@@ -124,38 +95,27 @@ experience:
     period: "December 2024 – Present"
     tools: "Jenkins, Bitbucket, GitHub Enterprise Server, GitHub Actions, Groovy, CloudNativePG, Black Duck, Coverity, Wiz, OpenShift, Kubernetes, Docker, Helm, Argo CD, Apache Airflow, React, Smithy, Java Spring Boot, Temporal, PostgreSQL, Redis, Prometheus, Grafana, OpenTelemetry, Elastic, Claude Code"
     bullets:
-      - register_id: "R24"
-        tier: 1
+      - tier: 1
         text: "Personally built and maintain, with my team, a central marker-file-driven CI/CD framework: a repository needs only a small marker file to be wired automatically into shared build, test and security-scan pipelines. It serves 170+ repositories across many projects and business lines. The framework is written in Groovy, with pipeline templates and Groovy functions. Onboarding a new project takes about 30 minutes; before the framework, a DevOps engineer needed more than 4 days to clone the pipeline, test it and configure webhooks."
-      - register_id: "R25/R26"
-        tier: 1
+      - tier: 1
         text: "Moved image security scanning from Prisma Cloud to Wiz across 170+ repositories in one central change, with no repository-level work for developers; Black Duck and Coverity continue to run alongside it."
-      - register_id: "owner-stated"
-        tier: 1
+      - tier: 1
         text: "Leading the current initiative to deploy and set up GitHub Enterprise Server with GitHub Actions runners as an on-premises DevSecOps platform for the Airtel B2B Cloud team."
-      - register_id: "R31/R32"
-        tier: 1
+      - tier: 1
         text: "Service owner and technical lead of Kafka-as-a-Service, a managed multi-tenant Kafka platform for Airtel B2B Cloud customers: architecture, technology choices (React, Smithy, Java Spring Boot, Temporal, PostgreSQL, Redis, Helm, Argo CD), pull-request reviews, security analysis and service readiness."
-      - register_id: "owner-stated"
-        tier: 1
+      - tier: 1
         text: "Work hands-on every day with OpenShift, Kubernetes, Docker, Helm and Apache Airflow: deploying Helm charts, troubleshooting production container workloads and writing Airflow DAGs."
-      - register_id: "owner-stated"
-        tier: 2
+      - tier: 2
         text: "Implemented OpenTelemetry for Kafka-as-a-Service observability, alongside Prometheus, Grafana and Elastic monitoring of the service and the clusters it creates."
-      - register_id: "R30"
-        tier: 1
+      - tier: 1
         text: "Contribute to the architecture and packaging of CDE (Converged Data Engine), Airtel's in-house Data Mesh platform, as a B2B Cloud service, covering the cloud environment, networks, authentication integration and customer readiness."
-      - register_id: "R27"
-        tier: 2
+      - tier: 2
         text: "From early 2024, led the Airflow environments and automatic environment creation in CDE's internal build: defined what the Jenkins pipeline and Helm chart had to support and directed the engineer who wrote them. They now deploy 50+ Airflow environments, each in its own Kubernetes namespace with its own CloudNativePG operator. Handed day-to-day running to the support and BAU team once internal teams were using them."
-      - register_id: "R34/R35"
-        tier: 1
+      - tier: 1
         text: "Provide line and functional leadership across Development and DevOps: hiring and interviewing, mentoring, performance reviews, talent discussions and technical direction."
-      - register_id: "R37"
-        tier: 3
+      - tier: 3
         text: "Work with senior leaders on infrastructure planning, the annual operating plan, software licensing, architecture and security for B2B Cloud; contribute to the yearly capacity plan for on-premises compute and storage."
-      - register_id: "R39/R40"
-        tier: 1
+      - tier: 1
         text: "Use Claude Code for pull-request review, security and bug analysis, and frontend/backend consistency checks; lead the introduction of AI-assisted engineering practices across the team."
 
   - title: "Lead Engineer"
@@ -164,32 +124,23 @@ experience:
     period: "June 2021 – November 2024"
     tools: "Apache Kafka, Cruise Control, Kafka UI, Grafana, Elastic Stack, OpenShift, Kubernetes, Docker Swarm, Helm, Spark Operator, Trino, JupyterHub, Jenkins, Python, Ansible"
     bullets:
-      - register_id: "R17"
-        tier: 1
+      - tier: 1
         text: "Engineered and ran a Kafka platform on 9 bare-metal brokers carrying about 40 Gbps of combined traffic (bytes in plus bytes out, including replication), taking in streaming data from across India."
-      - register_id: "R17"
-        tier: 2
+      - tier: 2
         text: "Automated cluster creation with Python and Ansible, ran Kerberos and SCRAM authentication on separate ports, added Cruise Control rebalancing, Grafana dashboards and phone alerts, and tuned the operating system (network buffers, interrupt handling, file-handle limits) to keep up with traffic."
-      - register_id: "R18"
-        tier: 1
+      - tier: 1
         text: "Set Airtel's Elastic Stack monitoring standards (central logging, centrally managed agents on VMs, bare metal and Kubernetes, application tracing) and drove adoption before handing it on."
-      - register_id: "R19"
-        tier: 1
+      - tier: 1
         text: "Led and contributed to moving applications from Docker Swarm and server installs to OpenShift; deployed Helm charts, troubleshot production container workloads and hardened them with security contexts."
-      - register_id: "R20"
-        tier: 2
+      - tier: 2
         text: "Set up Spark Operator, Trino (community Helm charts, company authentication) and JupyterHub (LDAP authentication) for developer teams."
-      - register_id: "owner-stated"
-        tier: 2
+      - tier: 2
         text: "Wrote Airflow DAGs to schedule housekeeping jobs, and Python and shell scripts that raise alerts from systems with no built-in alerting, including open-source tools whose alerting is limited to the paid enterprise edition."
-      - register_id: "owner-stated"
-        tier: 2
+      - tier: 2
         text: "Set up OpenShift Local on several virtual machines so developers could debug in production-like isolation."
-      - register_id: "R21"
-        tier: 2
+      - tier: 2
         text: "Added vulnerability scanning to build pipelines with security and development teams, and designed the 2023 single-workflow CI/CD approach that was later rebuilt into the central framework."
-      - register_id: "R11"
-        tier: 3
+      - tier: 3
         text: "Handed Cloudera administration to other engineers and administrators in order to take on this new work."
 
   - title: "Senior Software Engineer"
@@ -198,20 +149,15 @@ experience:
     period: "September 2019 – May 2021"
     tools: "Cloudera CDH and CDP, HDFS, YARN, Apache Spark, Ab Initio (as workloads on the platform), Python, Shell, Ansible, Jenkins, Apache Airflow"
     bullets:
-      - register_id: "R11/R12"
-        tier: 1
+      - tier: 1
         text: "Owned the production Cloudera platform end to end as it grew from about 15 to about 390 servers and about 19 PB of Hadoop data: installed, configured, upgraded and scaled it, and resolved operating-system and network faults."
-      - register_id: "owner-stated"
-        tier: 1
+      - tier: 1
         text: "Supported the big-data ETL workloads running on it, including Spark and Ab Initio jobs, and helped developers tune the performance of their queries and job stages."
-      - register_id: "R13/R14"
-        tier: 1
+      - tier: 1
         text: "Planned and carried out the administration side of the migration from CDH 5.8 to CDP 7.1.6, while developer teams migrated their ETL jobs, and planned and executed the replacement of the NameNode server with no business downtime."
-      - register_id: "R15"
-        tier: 1
+      - tier: 1
         text: "Planned and deployed disaster recovery for the production platform."
-      - register_id: "Stage 5"
-        tier: 2
+      - tier: 2
         text: "Automated daily housekeeping with Python, shell scripts, Ansible, Jenkins and Airflow schedules."
 
   - title: "Senior Software Engineer"
@@ -220,14 +166,11 @@ experience:
     period: "January 2018 – September 2019"
     tools: "Hortonworks HDP 2.6, Ambari, YARN, Hive, Ranger, Knox, Oozie, Kerberos, Active Directory, Sqoop, Python, Pandas, CentOS 7"
     bullets:
-      - register_id: "R9"
-        tier: 1
+      - tier: 1
         text: "Built and ran an Enterprise Data Lake on Hortonworks HDP end to end: cluster installs and upgrades, Kerberos with Active Directory, Ranger access policies, and on-call support."
-      - register_id: "R9"
-        tier: 2
+      - tier: 2
         text: "Kept data flowing with Sqoop ingestion from relational databases (ATM, self-checkout and point-of-sale data), Hive transformations and automated Hive partition repair."
-      - register_id: "R9"
-        tier: 3
+      - tier: 3
         text: "Automated user onboarding with shell scripts, divided cluster capacity between teams, and wrote Python and Pandas reports on cluster jobs."
 
   - title: "Software Engineer (Associate Software Engineer until June 2015)"
@@ -236,14 +179,11 @@ experience:
     period: "June 2014 – December 2017"
     tools: "Core Java, JSP, Microsoft SQL Server, MySQL, Sqoop, Hive, Pig, Oozie"
     bullets:
-      - register_id: "R6"
-        tier: 1
+      - tier: 1
         text: "Built Java and JSP application screens and SQL reporting logic for an AT&T quotations system (client work for Amdocs and AT&T)."
-      - register_id: "R7/R8"
-        tier: 1
+      - tier: 1
         text: "Member of the pilot that moved quotations data into Hadoop (Sqoop, Hive, Pig); on the follow-on AT&T Quotations Warehouse System, contributed to cluster planning and built the ingestion, Hive transformations and Oozie workflows."
-      - register_id: "R6"
-        tier: 3
+      - tier: 3
         text: "Wrote database change scripts, copied data between Production, Stage and Development environments, and prepared deployment documents."
 
 skills:
@@ -266,16 +206,16 @@ skills:
   - category: "AI-Assisted Engineering"
     items: ["Claude Code", "GitHub Copilot", "Cursor"]
 
-credentials:   # R44
+credentials:
   - "Hortonworks HDP Certified Developer (2017)"
   - "Microsoft Azure Fundamentals, AZ-900 (2024)"
   - "IIM Indore, Management Development Programme (2024)"
 
-awards:        # R43, names only (no dates or counts)
+awards:
   - "Airtel: Employee of the Month, Eureka Award, Best Team Award"
   - "Tech Mahindra: ACE Award, Bravo Award, Highest Learner Award, Pat on the Back Award, Best Team Award"
 
-education:     # R5
+education:
   - "B.Tech, Electronics and Communication Engineering. Global Institute of Technology, Jaipur (Rajasthan Technical University, Kota), 2010 – 2014"
 
 referees: "Referees available on request."

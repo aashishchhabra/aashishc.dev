@@ -1,0 +1,5 @@
+# Keep working files out of the published site (they stay in the repository).
+exclude:
+  - README.md
+  - resume-data
+  - og
