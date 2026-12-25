@@ -50,6 +50,6 @@ If the domain ever moves to a new registrar/DNS provider, or Pages needs to be r
 - `resume-data/facts.yaml` — single source of truth for résumé content, tagged against the private career-history evidence register
 - `resume-data/generate_resume.py` — generator (reportlab + python-docx); run `python3 resume-data/generate_resume.py` after editing `facts.yaml` to regenerate every PDF and Word file; PDFs embed the bundled Liberation Sans fonts in `resume-data/fonts/` (SIL OFL) so text extracts cleanly in any parser
 - `Aashish-Chhabra-Resume-India`, `Aashish-Chhabra-Resume-Australia`, `Aashish-Chhabra-CV-UK` (each as `.pdf` and `.docx`) — the generated résumés: India 3 pages, Australia 3 pages, UK a 3-page CV
-- `og-image.png` — social share preview image (1200×630)
+- `og-image.png` — social share preview (1200×630), built from `og/preview.html` with `node og/build.js`; after rebuilding, raise the `?v=` number on the image tags in `index.html`
 - `CNAME` — custom domain for GitHub Pages
 - `README.md` — this file
