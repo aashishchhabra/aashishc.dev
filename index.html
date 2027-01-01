@@ -228,6 +228,13 @@ h2{ letter-spacing:-.01em; }
 .tile summary{ display:flex; flex-direction:column; min-height:180px; }
 .tile summary::after{ margin-top:auto; padding-top:8px; }
 @media (min-width:861px) and (max-width:1060px){ .tiles{ grid-template-columns:repeat(3,minmax(0,1fr)); } }
+.hero .intro{ padding-top:44px; max-width:none; width:100%; box-sizing:border-box; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:48px; align-items:center; margin-bottom:56px; }
+.hero .intro h1{ color:var(--ink); max-width:none; margin:0; }
+.hero .intro p{ max-width:60ch; }
+.intro img{ width:192px; height:192px; border-radius:50%; }
+.intro .role{ margin:10px 0 18px; font:600 clamp(20px,2.4vw,28px) var(--display); color:var(--blue); }
+.hero h2.proof{ font-size:clamp(24px,3vw,36px); line-height:1.2; max-width:24ch; }
+@media (max-width:700px){ .hero .intro{ padding-top:16px; grid-template-columns:1fr; gap:16px; margin-bottom:40px; } .intro img{ order:-1; width:112px; height:112px; } }
 </style>
 </head>
 <body>
@@ -243,10 +250,19 @@ h2{ letter-spacing:-.01em; }
 </div></header>
 <main id="main" class="wrap" tabindex="-1">
   <section class="hero" aria-label="Introduction">
-    <h1>Pipeline onboarding took more than 4&nbsp;days. Now it takes about 30&nbsp;minutes.</h1>
-    <p class="lede">I built the central CI/CD framework behind that change. It connects 170+ repositories to shared pipelines that build, test, scan and deploy.</p>
+    <div class="intro">
+      <div>
+        <h1>Hi, I’m Aashish Chhabra.</h1>
+        <p class="role">Platform Engineering &amp; Architecture Leader</p>
+        <p class="lede">I have spent 12+ years going from writing applications to building and running data and DevOps platforms. I love technology, I am always eager to learn, and I pick up new stacks as the work needs them. I may not be the expert in every one, but I know enough to have a good conversation about it.</p>
     <p class="open">Open to senior engineering and leadership roles in India, Australia (permanent resident, full work rights) and the UK (visa sponsorship required). Based in Noida, India.</p>
     <p class="cvline">Résumé (PDF): <a data-track="hero-resume-india" href="Aashish-Chhabra-Resume-India.pdf" target="_blank" rel="noopener">India</a><a data-track="hero-resume-australia" href="Aashish-Chhabra-Resume-Australia.pdf" target="_blank" rel="noopener">Australia</a><a data-track="hero-resume-uk" href="Aashish-Chhabra-CV-UK.pdf" target="_blank" rel="noopener">United Kingdom</a></p>
+      </div>
+      <img src="favicon-192.png" width="192" height="192" alt="Illustrated portrait of Aashish Chhabra">
+    </div>
+    <h2 class="proof">Pipeline onboarding took more than 4&nbsp;days. Now it takes about 30&nbsp;minutes.</h2>
+    <p class="lede">I built the central CI/CD framework behind that change. It connects 170+ repositories to shared pipelines that build, test, scan and deploy.</p>
+
     <div class="demo">
       <div class="bar">
         <div class="switch" role="group" aria-label="Compare">
